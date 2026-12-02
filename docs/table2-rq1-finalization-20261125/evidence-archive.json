@@ -331,7 +331,11 @@
     "members": 220,
     "historical_original_artifact_copies": 51,
     "restorable_files": 197,
-    "before_readability_snapshots": 22
+    "before_readability_snapshots": 22,
+    "storage": "Independent GitHub Release; local path is an ignored download cache",
+    "release_tag": "evidence-rq1-20261125",
+    "release_url": "https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125",
+    "download_url": "https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip"
   },
   "omission_resolution": "All 51 originally omitted artifacts are preserved at repository/<original path> in the companion history ZIP. Restore both packages to satisfy the original formal/session and frozen-pilot hash contracts. No artifact was rebuilt."
 }

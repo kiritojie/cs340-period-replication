@@ -149,7 +149,7 @@ config/                  Frozen formal protocol
 docs/
   history/               Early plans and weekly status/audit notes
   results/               Separate datasets, raw logs, checksums and plots
-  evidence/              Original RQ1 evidence/checkpoint archives
+  evidence/              Tracked text evidence; ignored history-ZIP download cache
   frozen/                Original FREEZE identities; snapshots restored from archives
   table2-rq1-finalization-20261125/  Formal report, guide and submission audit
   *.md                   Scientific reports, algorithm and source analysis
@@ -181,10 +181,12 @@ Offline preflight tests use the legacy AST API removed in Python 3.14; use
 Python 3.12 for the commands above. This documentation pass preserves the
 hash-bound preflight implementation and does not claim Python 3.14 support.
 
-The history ZIP contains hash-bound binaries/intermediates. It is retained to
-protect unique evidence, leaving a course repository-management issue. The
-[submission record](docs/table2-rq1-finalization-20261125/SUBMISSION.md) describes
-a lossless migration proposal and weekly-history/tag limitations.
+The history ZIP contains hash-bound binaries/intermediates and is preserved as
+an unchanged [evidence Release asset](https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip).
+Its local copy is ignored; the [restoration guide](docs/table2-rq1-finalization-20261125/REPRODUCTION_COMMANDS.md#restore-evidence-without-overwriting)
+downloads and verifies missing evidence. Earlier Git commits still contain the
+ZIP. The [submission record](docs/table2-rq1-finalization-20261125/SUBMISSION.md)
+retains weekly-history and version-tag limitations.
 
 ## Upstream Attribution and License
 
@@ -228,11 +230,15 @@ the team's full contribution and AI usage statements.
 
 ## Version Information
 
-The December 2 organization pass used `origin/main` at
-`9efef2b52257fe496e81e985fcd901c89668dc54` (December 2, 2026), including the
-latest clean-container checksums and WSL2 supplement. Existing `v1.0` and
-`v1.1` tags retain their original commits and identify earlier snapshots rather
-than this organization revision. The repository history identifies the revision
-being reviewed. Third-party review concluded **PASS WITH LIMITATIONS**; see the
-[submission record](docs/table2-rq1-finalization-20261125/SUBMISSION.md) for the
-checks and remaining course requirements.
+The v1.2 delivery changes build on organization commit
+`d20125f7faf657161ad2f70b91f36263f8b3e2a0` (December 2, 2026). The independent
+[Table 2 RQ1 Historical Evidence release](https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125)
+preserves the unchanged archive; it is separate from the final version release.
+Previously completed benchmark verification and the December 2 WSL2 supplement
+are retained, without a new benchmark run for migration. Existing `v1.0` and
+`v1.1` tags remain at their original commits. After owner review, Commit and Push,
+the annotated `v1.2` tag and **PERIOD Replication v1.2 — Final Delivery** release
+must identify that final uploaded commit; they are not created by this migration.
+Third-party review concluded **PASS WITH LIMITATIONS**. See the
+[submission record](docs/table2-rq1-finalization-20261125/SUBMISSION.md#v12-final-release-after-manual-commit-and-push)
+for the release handoff and remaining course requirements.

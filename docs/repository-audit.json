@@ -2649,5 +2649,264 @@
       "stdout": "",
       "stderr": ""
     }
+  },
+  "release_migration": {
+    "baseline_head": "d20125f7faf657161ad2f70b91f36263f8b3e2a0",
+    "sync": {
+      "command": "git fetch origin; git rev-list --left-right --count HEAD...origin/main",
+      "exit_code": 0,
+      "observed_divergence": "0 0",
+      "starting_worktree": "clean"
+    },
+    "release": {
+      "assets": [
+        {
+          "apiUrl": "https://api.github.com/repos/kiritojie/cs340-period-replication/releases/assets/822801145",
+          "contentType": "application/zip",
+          "createdAt": "2026-12-02T15:14:41Z",
+          "digest": "sha256:5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+          "downloadCount": 0,
+          "id": "RA_kwDOVRrwJs4xCvL5",
+          "label": "",
+          "name": "table2-rq1-history-20261125.zip",
+          "size": 4962185,
+          "state": "uploaded",
+          "updatedAt": "2026-12-02T15:14:55Z",
+          "url": "https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip"
+        }
+      ],
+      "isDraft": false,
+      "isPrerelease": false,
+      "name": "Table 2 RQ1 Historical Evidence",
+      "tagName": "evidence-rq1-20261125",
+      "targetCommitish": "d20125f7faf657161ad2f70b91f36263f8b3e2a0",
+      "url": "https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125"
+    },
+    "original_archive": {
+      "path": "docs/evidence/table2-rq1-history-20261125.zip",
+      "bytes": 4962185,
+      "sha256": "5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+      "crc": "PASS",
+      "payload_member_hashes_verified": 220
+    },
+    "publication": {
+      "command": "gh release create evidence-rq1-20261125 docs/evidence/table2-rq1-history-20261125.zip --repo kiritojie/cs340-period-replication --target d20125f7faf657161ad2f70b91f36263f8b3e2a0 --title 'Table 2 RQ1 Historical Evidence' --notes-file <MIGRATION_WORKDIR>/evidence-release-notes.md --latest=false",
+      "exit_code": 0,
+      "stdout": "https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125\n",
+      "archive_recompressed": false
+    },
+    "public_download": {
+      "command": "curl --fail --location --proto '=https' --tlsv1.2 --output <MIGRATION_WORKDIR>/table2-rq1-history-20261125.zip https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip",
+      "exit_code": 0,
+      "verified_bytes": 4962185,
+      "verified_sha256": "5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+      "byte_identical_to_original": true,
+      "crc_and_220_member_hashes": "PASS"
+    },
+    "untracking": {
+      "command": "git rm --cached -- docs/evidence/table2-rq1-history-20261125.zip",
+      "exit_code": 0,
+      "after_remote_download_verified": true,
+      "local_original_preserved": true,
+      "only_staged_change": "ZIP tracking removal"
+    },
+    "restoration": {
+      "scope": "Temporary evidence-only view seeded from HEAD with tracked evidence paths and the unchanged text ZIP; history ZIP absent before executing the exact documented Python body. Not a clone or second project.",
+      "baseline_seed_files": 29,
+      "download_required_and_performed": true,
+      "history_bytes": 4962185,
+      "history_sha256": "5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+      "restored_original_files": 6966,
+      "commands": [
+        {
+          "command": "python3.12 -B <MIGRATION_WORKDIR>/documented-restore.py",
+          "cwd": "<CLEAN_EVIDENCE_VIEW>",
+          "exit_code": 0,
+          "stdout": "PASS: verified 6966 original files; restored 6937\n",
+          "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0\n\n  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0\n  0 4845k    0 23408    0     0   9377      0  0:08:49  0:00:02  0:08:47 22293\n  0 4845k    0 35801    0     0   9520      0  0:08:41  0:00:03  0:08:38 15471\n  1 4845k    1 95425    0     0  22288      0  0:03:42  0:00:04  0:03:38 33647\n  6 4845k    6  301k    0     0  57307      0  0:01:26  0:00:05  0:01:21 78342\n 11 4845k   11  573k    0     0  93367      0  0:00:53  0:00:06  0:00:47  118k\n 20 4845k   20 1005k    0     0   137k      0  0:00:35  0:00:07  0:00:28  203k\n 35 4845k   35 1725k    0     0   206k      0  0:00:23  0:00:08  0:00:15  367k\n 53 4845k   53 2605k    0     0   279k      0  0:00:17  0:00:09  0:00:08  499k\n 75 4845k   75 3661k    0     0   352k      0  0:00:13  0:00:10  0:00:03  670k\n100 4845k  100 4845k    0     0   432k      0  0:00:11  0:00:11 --:--:--  869k\n"
+        },
+        {
+          "command": "python3.12 -B <MIGRATION_WORKDIR>/documented-verify.py",
+          "cwd": "<CLEAN_EVIDENCE_VIEW>",
+          "exit_code": 0,
+          "stdout": "PASS 56 16527 docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf\nPASS 3 80 docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a\nPASS 1 58 docs/frozen/table2-rq1-reorder3-pilot-20261124\nPASS 2 19 docs/frozen/table2-rq1-reorder3-formal-20261124\nPASS 1 4 docs/frozen/table2-rq1-twelve-formal-20261124\nFrozen-pilot prerequisite: PASS\n",
+          "stderr": ""
+        }
+      ],
+      "no_benchmark_or_binary_execution": true
+    },
+    "checks": {
+      "local_links_checked": 63,
+      "local_anchor_links_checked": 8,
+      "document_hash_entries": 11,
+      "unchanged_scientific_source_and_evidence_files": 1362,
+      "prior_benchmark_and_extension_manifests": [
+        {
+          "path": "docs/results/readme-e2e-verification/SHA256SUMS",
+          "entries": 27,
+          "status": "PASS",
+          "scope": "Previously completed experiment evidence; no new execution"
+        },
+        {
+          "path": "docs/results/extension-wsl-cores/SHA256SUMS",
+          "entries": 330,
+          "status": "PASS",
+          "scope": "Previously completed experiment evidence; no new execution"
+        }
+      ],
+      "commands": [
+        {
+          "command": "git diff --check",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": "git diff --cached --check",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": "git check-ignore -v docs/evidence/table2-rq1-history-20261125.zip",
+          "exit_code": 0,
+          "stdout": ".gitignore:114:/docs/evidence/table2-rq1-history-20261125.zip\tdocs/evidence/table2-rq1-history-20261125.zip\n",
+          "stderr": ""
+        },
+        {
+          "command": "git diff HEAD --stat",
+          "exit_code": 0,
+          "stdout": " .gitignore                                         |   4 +-\n README.md                                          |  32 ++++---\n docs/evidence/table2-rq1-history-20261125.zip      | Bin 4962185 -> 0 bytes\n docs/table2-rq1-finalization-20261125/ARCHIVE.md   |   6 +-\n .../REPRODUCTION_COMMANDS.md                       |  25 +++++-\n docs/table2-rq1-finalization-20261125/SHA256SUMS   |   8 +-\n .../table2-rq1-finalization-20261125/SUBMISSION.md |  93 ++++++++++++++-------\n .../evidence-archive.json                          |   6 +-\n 8 files changed, 121 insertions(+), 53 deletions(-)\n",
+          "stderr": "",
+          "scope": "Snapshot before attaching this migration audit record; final delivery diff is captured at handoff"
+        },
+        {
+          "command": "git diff --cached --name-only",
+          "exit_code": 0,
+          "stdout": "docs/evidence/table2-rq1-history-20261125.zip\n",
+          "stderr": ""
+        }
+      ],
+      "existing_local_tags_unchanged": true,
+      "evidence_tag_remote_target": "d20125f7faf657161ad2f70b91f36263f8b3e2a0\trefs/tags/evidence-rq1-20261125",
+      "release_metadata": {
+        "assets": [
+          {
+            "apiUrl": "https://api.github.com/repos/kiritojie/cs340-period-replication/releases/assets/822801145",
+            "contentType": "application/zip",
+            "createdAt": "2026-12-02T15:14:41Z",
+            "digest": "sha256:5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+            "downloadCount": 0,
+            "id": "RA_kwDOVRrwJs4xCvL5",
+            "label": "",
+            "name": "table2-rq1-history-20261125.zip",
+            "size": 4962185,
+            "state": "uploaded",
+            "updatedAt": "2026-12-02T15:14:55Z",
+            "url": "https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip"
+          }
+        ],
+        "isDraft": false,
+        "isPrerelease": false,
+        "name": "Table 2 RQ1 Historical Evidence",
+        "tagName": "evidence-rq1-20261125",
+        "targetCommitish": "d20125f7faf657161ad2f70b91f36263f8b3e2a0",
+        "url": "https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125"
+      },
+      "team_contributions_section": "Compared with HEAD:README.md: byte-for-byte unchanged"
+    },
+    "historical_scope": "The earlier audit findings and helper snapshots are dated records. Release migration supersedes the previous pending-migration limitation; original numeric/hash evidence is preserved.",
+    "history_limitation": "Earlier Git commits still contain this ZIP; no history rewritten. Existing v1.0/v1.1 remain unchanged.",
+    "scientific_experiments_or_benchmarks_run": false,
+    "v1_2": {
+      "status": "Not created; requires owner review, manual code Commit and Push, then an annotated tag pointing to that final uploaded commit",
+      "release_title": "PERIOD Replication v1.2 — Final Delivery",
+      "release_notes_source": "docs/table2-rq1-finalization-20261125/SUBMISSION.md#v12-final-release-after-manual-commit-and-push"
+    },
+    "independent_review": {
+      "status": "PASS after two scoped review rounds; ready for owner manual Commit/Push, final v1.2 publication deferred",
+      "rounds": [
+        {
+          "round": 1,
+          "reviewer": "小谷 / Antigravity",
+          "outcome": "PASS; no blocking issue",
+          "mode": "Independent read-only Release/download/restoration checks; no benchmark, binary or scientific execution",
+          "reported_download": {
+            "bytes": 4962185,
+            "sha256": "5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+            "crc": "PASS",
+            "payload_members_verified": 220,
+            "byte_identical_to_local_original": true
+          },
+          "reported_restoration": {
+            "command": "python3.12 -B <TEMPORARY_REVIEW_DIR>/documented-restore.py",
+            "exit_code": 0,
+            "stdout": "PASS: verified 6966 original files; restored 6937",
+            "verification": "63 manifests / 16688 entries PASS; Frozen-pilot prerequisite PASS"
+          },
+          "reported_other_checks": {
+            "local_links": 63,
+            "anchors": 8,
+            "broken_links": 0,
+            "document_manifest_entries": 11,
+            "document_hashes_valid": true,
+            "git_diff_check_exit_code": 0,
+            "only_zip_untracking_staged": true,
+            "existing_tags_unchanged": true,
+            "v1_2_absent": true
+          },
+          "optional_P2": "Add student ID/full name to the suggested migration commit subject",
+          "repair": "SUBMISSION now uses 1240011062 叶浩铭: migrate historical artifacts to release and finalize v1.2; corresponding document SHA refreshed",
+          "provenance": "Independent reviewer supplied these results; not relabelled as primary executor's commands."
+        },
+        {
+          "round": 2,
+          "reviewer": "小谷 / Antigravity",
+          "outcome": "PASS",
+          "scope": "Quick confirmation of the optional commit-subject prefix repair and matching document checksum; no repeated experiment/download/recovery",
+          "reported_checks": {
+            "student_id_and_full_name_prefix_present": true,
+            "document_manifest_entries_valid": 11,
+            "git_diff_check_exit_code": 0,
+            "first_round_migration_verdict_preserved": true,
+            "existing_tags_unchanged": true
+          },
+          "provenance": "Independent reviewer supplied these results."
+        }
+      ]
+    },
+    "final_handoff": {
+      "only_modified_files": [
+        ".gitignore",
+        "README.md",
+        "docs/repository-audit.json",
+        "docs/table2-rq1-finalization-20261125/ARCHIVE.md",
+        "docs/table2-rq1-finalization-20261125/REPRODUCTION_COMMANDS.md",
+        "docs/table2-rq1-finalization-20261125/SHA256SUMS",
+        "docs/table2-rq1-finalization-20261125/SUBMISSION.md",
+        "docs/table2-rq1-finalization-20261125/evidence-archive.json"
+      ],
+      "only_staged_change": "D docs/evidence/table2-rq1-history-20261125.zip (local original retained and ignored)",
+      "document_manifest": "11/11 PASS",
+      "original_evidence_and_core_files_unchanged": true,
+      "team_contributions_unchanged": true,
+      "existing_local_tags_unchanged": true,
+      "code_commit_or_push_performed": false,
+      "v1_2_created": false,
+      "checks": [
+        {
+          "command": "git diff --check",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": "git diff --cached --check",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
   }
 }

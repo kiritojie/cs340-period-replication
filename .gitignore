@@ -109,7 +109,9 @@ venv/
 /docs/table2-rq1-finalization-20261125/inventory-details.json
 /docs/table2-rq1-finalization-20261125/git-provenance.json
 /docs/table2-rq1-finalization-20261125/final-checks.json
-!/docs/evidence/table2-rq1-history-20261125.zip
+# Original bytes are retained locally and published as the independent evidence
+# release asset. Do not re-add this historical build-artifact ZIP to the tree.
+/docs/evidence/table2-rq1-history-20261125.zip
 
 # Local presentation drafts and personal translated reading notes
 /docs/presentation/

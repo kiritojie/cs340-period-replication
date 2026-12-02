@@ -69,7 +69,7 @@ The PDF itself is not copied into the public repository.
 | Reproducibility and Environment | 25% | README-only small Parallel/Serial build/run was independently demonstrated on December 2; official registry digest, source and tool versions are recorded. The full frozen 24-round study still depends on original machine/container state. Kernel comes from host, not image |
 | README and Code Quality | 25% | English overview, build script, commands, outputs/runtimes, source/modified-file map, original MIT license, environment deviations and evidence links. No framework or scheduling algorithm refactor |
 | Individual Contributions | 10% | Four substantive author accounts and student IDs retained; README links their reports and datasets. This does not independently prove GitHub account ownership |
-| Commit Quality and Repository Management | 10% | Ignore/EOL rules, current size/credential/artifact checks and preserved history. Historical ZIP contains build artifacts; some old subjects omit required ID/full name or useful descriptions. v1.0 is not the current HEAD |
+| Commit Quality and Repository Management | 10% | Ignore/EOL rules, current size/credential/artifact checks and preserved history. Historical ZIP build artifacts now reside in the independent evidence Release and remain in earlier Git commits; some old subjects omit required ID/full name or useful descriptions. v1.0 is an earlier snapshot |
 
 The written report and presentation are separately graded deliverables.
 The teacher also requires the report as an English PDF, with contribution and AI
@@ -94,38 +94,38 @@ preserved. The [safe restore procedure](REPRODUCTION_COMMANDS.md#restore-evidenc
 restores missing bytes without overwriting; the statistics/chart manifests are
 directly checkable from their own directories.
 
-The current pass restores only archived evidence into an isolated temporary
-directory, with no second Git checkout and no target execution. Its checks
+The organization audit restored only archived evidence into an isolated temporary
+directory, with no second Git checkout and no target execution. Those checks
 verify all 63 restored formal/freeze manifests (16,688 entries), regenerate the
 24-row/eight-group report, and compare numeric values with committed statistics.
 This is offline data verification, not a new experiment or clean-machine run.
 
-## Historical archive: unresolved course conflict
+## Historical archive: completed Release migration
 
-`docs/evidence/table2-rq1-history-20261125.zip` contains 49 identified ELF,
-LLVM bitcode or NumPy intermediate artifacts. Their exact paths, sizes and
-SHA256 values are in the audit record. Some are referenced by original
-SHA256SUMS and the frozen-pilot prerequisite; deleting them would invalidate
-that evidence. Archive size below 50 MB does not satisfy the separate course
-prohibition on build outputs. **The original ZIP is retained unchanged.**
+The unchanged [Table 2 RQ1 Historical Evidence release](https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125)
+hosts [table2-rq1-history-20261125.zip](https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip):
 
-Proposed lossless migration, requiring owner confirmation before removal:
+- Size: 4,962,185 bytes.
+- SHA256: 5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d.
+- Original payload: 220 manifest-listed members, including the 49 identified
+  ELF/bitcode/NumPy artifacts required by original evidence contracts.
 
-1. Copy the entire original ZIP unchanged to owner-controlled durable artifact
-   storage outside the source tree; retain its original SHA256
-   `5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d`.
-2. Verify the uploaded bytes, all member hashes and a complete offline restore,
-   including the frozen-pilot binaries, before removing any repository copy.
-3. Publish a separately named text-only derivative, plus a retrieval/merge map
-   that reconstructs every original repository-relative path and checksum.
-   Update restore documentation to consume both packages; preserve all original
-   experiment manifests and identify the derivative with its own SHA256.
-4. Review the change manually with the teaching team: ordinary deletion in a
-   future commit does not erase already committed binaries from Git history.
-   History rewriting and existing tag movement remain outside authorization.
+The original ZIP was uploaded without recompression, then actually downloaded
+through its public Release URL. Size, SHA256, CRC and member hashes were checked
+before git rm --cached removed tracking. The original local file remains at
+docs/evidence/table2-rq1-history-20261125.zip and is ignored. The other evidence
+archives remain tracked and unchanged.
 
-No external upload, new Release, archive replacement or evidence deletion was
-performed during this task.
+The [restoration procedure](REPRODUCTION_COMMANDS.md#restore-evidence-without-overwriting)
+downloads the history ZIP when absent, verifies its original size/SHA256, then
+restores both packages without overwriting different existing files. It restores
+the original paths and experiment manifests, including frozen-pilot artifacts.
+
+**Earlier Git commits still contain this ZIP.** This migration removes it from
+the next source-tree revision only; no history is rewritten and v1.0/v1.1 are
+not moved. The independent evidence Release is separate from the final v1.2
+delivery. The evidence is verified offline; no benchmark or scientific experiment
+is repeated for migration.
 
 ## Verification record
 
@@ -160,3 +160,38 @@ Organization commit subject convention:
 ```text
 1240011062 叶浩铭: finalize repository organization, documentation, and evidence navigation
 ```
+
+## v1.2 Final Release after manual Commit and Push
+
+The migration work starts from d20125f7faf657161ad2f70b91f36263f8b3e2a0.
+Fetch confirmed local main and origin/main were identical. The evidence Release
+is already published; the final v1.2 tag and Release are reserved for the final
+commit that the owner reviews, commits and pushes.
+
+1. In GitHub Desktop, review all local changes, including the staged removal of
+   ZIP tracking. The ignored local ZIP must remain on disk.
+2. Commit and Push the final changes manually. Suggested subject:
+   `1240011062 叶浩铭: migrate historical artifacts to release and finalize v1.2`
+3. Confirm the selected final commit is present on origin/main. Create a new
+   annotated v1.2 tag pointing to that exact uploaded commit, then publish the
+   tag. Do not move or overwrite any existing tag.
+4. Publish the v1.2 Release with title **PERIOD Replication v1.2 — Final Delivery**.
+   No final-version tag or Release is created during the migration task.
+
+Release Notes to use after that final commit is uploaded:
+
+- Final repository organization: English artifact homepage, classified history
+  and traceable reports, preserving all four members' contributions.
+- Historical artifact migration: original 4,962,185-byte ZIP preserved in the
+  evidence-rq1-20261125 Release with its unchanged SHA256; earlier Git history
+  still contains the ZIP.
+- Consolidated reproduction documentation: pinned image, environment deviations,
+  Release download and nonoverwriting evidence restoration.
+- Previously completed benchmark verification: retain December 2 clean-container
+  reorder_3 Parallel/Serial verification and existing formal/extension results.
+  These are prior results, not new v1.2 benchmark runs.
+- Evidence integrity validation: downloaded archive and restored manifests
+  verified; original experiment checksums and scientific results unchanged.
+- Known limitations: partial Table 2 coverage, original-machine dependencies for
+  the full frozen cohort, Python 3.14 preflight incompatibility, historical
+  weekly/commit-format issues, and preserved v1.0/v1.1 snapshots.

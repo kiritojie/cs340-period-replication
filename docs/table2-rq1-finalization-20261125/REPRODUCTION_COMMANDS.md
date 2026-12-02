@@ -39,8 +39,13 @@ and [the exact JSON](../../config/table2-rq1-protocol.json).
 ## Restore evidence without overwriting
 
 The final tables/plots need no extraction. For deep raw review or the frozen-pilot
-prerequisite, run this from the repository root in PowerShell. It verifies both
-packages, validates relative paths, checks *all* existing destination files first,
+prerequisite, run this from the repository root in PowerShell with Python 3.12
+and curl available. On Bash, save the Python body between the PowerShell markers
+to a temporary file outside the repository and run it with python3.12 -B from
+the repository root. It downloads the missing history ZIP from the independent
+[evidence Release](https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125),
+checks its original size and SHA256 before saving it to the ignored local path,
+then verifies both packages, validates relative paths, checks *all* existing destination files first,
 and then writes only missing files. It never overwrites different bytes, runs an
 executable, changes privileges or launches a container. The expanded historical
 trees are ignored for Git.
@@ -48,8 +53,22 @@ trees are ignored for Git.
 ~~~powershell
 @'
 from pathlib import Path, PurePosixPath
-import hashlib, json, zipfile
+import hashlib, json, zipfile, subprocess, tempfile
 root = Path.cwd().resolve()
+history = root / "docs/evidence/table2-rq1-history-20261125.zip"
+history_url = "https://github.com/kiritojie/cs340-period-replication/releases/download/evidence-rq1-20261125/table2-rq1-history-20261125.zip"
+history_sha256 = "5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d"
+if not history.exists():
+    with tempfile.TemporaryDirectory(prefix="rq1-evidence-download-") as temporary:
+        downloaded = Path(temporary) / history.name
+        subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                        "--tlsv1.2", "--output", str(downloaded), history_url], check=True)
+        data = downloaded.read_bytes()
+        assert len(data) == 4962185 and hashlib.sha256(data).hexdigest() == history_sha256
+        history.parent.mkdir(parents=True, exist_ok=True)
+        with history.open("xb") as stream:
+            stream.write(data)
+assert history.stat().st_size == 4962185
 payload = {}
 def add(name, data):
     parts = PurePosixPath(name).parts
