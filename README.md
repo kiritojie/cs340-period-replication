@@ -184,7 +184,7 @@ mkdir -p docs/results
 | 2026-11-24 | 合并 `feat/extension-cpu-affinity` 分支至 `main`：完成 CPU 亲和性单变量 Extension 实验（1/2/4/8 核共 32 轮）及 `strace` 根因取证（真子集掩码 `EPERM → SIGSEGV` 引发 100% 静默假阴性）。[Extension 汇总报告](docs/results/extension-cpu-affinity-merged/stats-summary.md) |
 | 2026-11-25 | 完成 Table 2 RQ1 24 轮 Parallel/Serial 正式对照与最终英文报告（[最终报告](docs/table2-rq1-finalization-20261125/FINAL_REPORT.md)）及英文 Paper vs. Ours 制图（[对照表与图](docs/results/table2-comparison/table2-paper-vs-ours.md)）。 |
 | 2026-11-25 | 完成 Extension 源码/汇编级 `SIGSEGV (0x18)` 定位与 2 文件最小 fail-fast 补丁（[补丁说明](patches/README.md)），补齐全 7 档实测矩阵（`reorder_5` 1/2/4/8 核 + `reorder_10` 1/4/8 核，含 5+5 轮干净 A/B 零回归）；并完成 30 轮 `.wslconfig` 真实 root domain 核数对照（2/4/8 核 + 2→8 逆序复核）与精确双侧 Mann–Whitney U 检验（`reorder_5` $p=0.00575$，[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md)）。 |
-| 2026-12-02 | 补采 WSL2 真实核数对照 `reorder_10_bad` R4–R5（2/4/8 核各补 2 轮，共 6 轮，使三档均达 $n=5$），突破原 $n=3$ 精确检验下界：4 核与 8 核均值完全持平（`89.60` vs. `89.60`），2 核（`78.80 ± 3.35`）与 4/8 核零重叠，**精确双侧 Mann–Whitney U 达 $p=0.007937 < 0.01$（$U=0, \delta=-1.00$）**，双基准均通过 $p<0.01$ 显著性验证；同步修复 `extension_wsl_cores_driver.ps1` 的 `Wait-DockerReady` 轮询兼容问题。[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md) |
+| 2026-12-02 | 补采 WSL2 真实核数对照 `reorder_10_bad` R4–R5（2/4/8 核各补 2 轮，共 6 轮，使三档均达 $n=5$），突破原 $n=3$ 精确检验下界：4 核与 8 核均值完全持平（`89.60` vs. `89.60`），2 核（`78.80 ± 3.35`）与 4/8 核零重叠，**精确双侧 Mann–Whitney U 达 $p=0.007937 < 0.01$（$U=0, \delta=-1.00$）**，双基准均通过 $p<0.01$ 显著性验证；同步修复 `extension_wsl_cores_driver.ps1` 的 `Wait-DockerReady` 轮询兼容问题，清理已合并旧分支 `feat/extension-cpu-affinity`、补齐 `.gitignore` 忽略本地答辩草稿，并发布里程碑标签 **`v1.1`**（原 `v1.0` 保留于补采前快照）。[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md) |
 
 ## 组员分工与贡献
 

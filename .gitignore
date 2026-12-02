@@ -110,3 +110,8 @@ venv/
 /docs/table2-rq1-finalization-20261125/git-provenance.json
 /docs/table2-rq1-finalization-20261125/final-checks.json
 !/docs/evidence/table2-rq1-history-20261125.zip
+
+# Local presentation drafts and personal translated reading notes
+/docs/presentation/
+/docs/ICSE2022_PERIOD_zh.md
+/docs/ICSE2022_PERIOD_zh.pdf
