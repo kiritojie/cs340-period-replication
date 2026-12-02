@@ -1,5 +1,8 @@
 # 第一周检查与实验记录
 
+> Historical record: this preserves the plan/audit status at its original date.
+> Current reproduction: [root README](../../README.md#quick-start).
+
 ## Material Passport
 
 - Origin Skill: academic-research-suite / experiment-agent
@@ -18,14 +21,14 @@
 
 当时工作目录只有 `.git/`，`git ls-files` 和 `git status --porcelain=v1 --untracked-files=all` 都没有文件输出。`origin` 为 `https://github.com/kiritojie/cs340-period-replication.git`。通过 GitHub 只读接口确认该仓库 size 为 0、分支列表为空；`[gone]` 在这里不表示本次操作删除了分支。没有覆盖、删除或移动已有工作文件，没有变更远端、暂存、Commit 或 Push。
 
-官方 `main` 在本次读取时解析为 `cb8deb9a176e5bb292d70d46557dd61dc0e98069`。已按该完整 hash 读取指定四个根文档及 doubleFree 示例，并核对相关构建和运行源码；来源与 blob ID 见 [official-source.json](official-source.json)。未克隆或复制整份官方工具进本组仓库。
+官方 `main` 在本次读取时解析为 `cb8deb9a176e5bb292d70d46557dd61dc0e98069`。已按该完整 hash 读取指定四个根文档及 doubleFree 示例，并核对相关构建和运行源码；来源与 blob ID 见 [official-source.json](../official-source.json)。未克隆或复制整份官方工具进本组仓库。
 
 ## 环境检测：COMPLETED
 
 - 命令：`./scripts/check_environment.sh`，工作目录为本组仓库根目录。
 - 首次检测：2026-11-07 16:42:39 +08:00；补充 `getconf` 备用核数检测后再次运行：16:43:18 +08:00。
 - 两次脚本退出码均为 **0**；单次检测均在 60 秒总时限内完成。
-- 原始 stdout/stderr、各项退出码及最终脚本 SHA-256 保存在 [environment-2026-11-07.txt](results/environment-2026-11-07.txt)。首次日志原样保留，第二次结果追加在其后。
+- 原始 stdout/stderr、各项退出码及最终脚本 SHA-256 保存在 [environment-2026-11-07.txt](../results/environment-2026-11-07.txt)。首次日志原样保留，第二次结果追加在其后。
 
 | 检测项 | 实际结果 | 解释 |
 | --- | --- | --- |
@@ -46,7 +49,7 @@
 
 ## doubleFree：NOT_RUN
 
-在 [doublefree-feasibility-2026-11-07.txt](results/doublefree-feasibility-2026-11-07.txt) 中保存了额外的真实前提检查：
+在 [doublefree-feasibility-2026-11-07.txt](../results/doublefree-feasibility-2026-11-07.txt) 中保存了额外的真实前提检查：
 
 | 命令 | 结果 |
 | --- | --- |
@@ -62,7 +65,7 @@
 
 ## 已完成的验证与未解决事项
 
-已通过 Bash 语法检查、来源 JSON 格式与固定 hash 核对、仓库内链接检查、忽略规则检查和新增文件空白检查，详见 [验证日志](results/validation-2026-11-07.txt)。这类静态检查不验证算法性能或官方实验可重复性。
+已通过 Bash 语法检查、来源 JSON 格式与固定 hash 核对、仓库内链接检查、忽略规则检查和新增文件空白检查，详见 [验证日志](../results/validation-2026-11-07.txt)。这类静态检查不验证算法性能或官方实验可重复性。
 
 首次验证的检查程序把 `git diff --no-index` 对新增文件返回的差异状态码 1 误判为空白错误。日志保留失败和修正过程，包含干净/含尾随空格文件的对照检查；检查程序自身生成的一处日志尾随空格也已清理并注明。最终验证通过，环境与前提探测的原始输出未改动。
 
@@ -76,7 +79,7 @@
 
 - 根目录：`README.md`、`.gitignore`。
 - 脚本：`scripts/check_environment.sh`（保留可执行权限）。
-- 分析与记录：`docs/algorithm-notes.md`、`docs/official-code-analysis.md`、`docs/reproduction-plan.md`、`docs/official-source.json`、`docs/week1-results.md`。
+- 分析与记录：`docs/algorithm-notes.md`、`docs/official-code-analysis.md`、`docs/history/reproduction-plan.md`、`docs/official-source.json`、`docs/history/week1-results.md`。
 - 小型原始证据：`docs/results/environment-2026-11-07.txt`、`docs/results/doublefree-feasibility-2026-11-07.txt`、`docs/results/validation-2026-11-07.txt`。
 
 日志只记录本次检查所需信息，没有读取凭据或环境变量全集；不提交官方源码、编译产物、依赖下载或大型实验目录。提交前可再次查看 `git status --short --untracked-files=all` 并逐个审核；本次保持未暂存、未 Commit、未 Push。

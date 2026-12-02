@@ -24,9 +24,9 @@
 - 日志引用的 4 份 `out_df_1/Errors/` 文件没有随首次运行记录提交。补采方案要求优先寻找原件，并将重新生成的文件归入新一轮。控制台打印的 period 列表只用于核对日志。
 - 早期文档记录的镜像摘要为 `sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc`，当时没有归档首次运行对应的 `image inspect` 输出。
 - [版本核对](official-code-analysis.md#version-comparison)确认两个上游提交的 `tool/`、`test/`、`evaluation/` 和 `Dockerfile` 相同，差异仅涉及文档。实验容器仍需要自己的工作树及编译对象记录。
-- [调度能力补证](week2-reproducibility.md#deadline-check)将单任务探针与 PERIOD 的实际调用链分开核验。`PREEMPT_DYNAMIC` 只描述内核配置。
+- [调度能力补证](history/week2-reproducibility.md#deadline-check)将单任务探针与 PERIOD 的实际调用链分开核验。`PREEMPT_DYNAMIC` 只描述内核配置。
 
-[当日证据审计、先归档后补跑的命令及结项条件](week2-reproducibility.md)
+[当日证据审计、先归档后补跑的命令及结项条件](history/week2-reproducibility.md)
 
 ## 2026-11-15 重跑与补采
 
@@ -44,7 +44,7 @@
 
 ## 独立复现验收状态
 
-工具功能验证已完成。完整独立复现验收尚未结项。现有包可核对本轮镜像身份、运行命令、输出、外层退出码、原始错误调度和单任务策略读回。按[独立复现结项条件](week2-reproducibility.md#7-封存交付与结项条件)，仓库现有记录仍不足以核实以下项目。
+工具功能验证已完成。完整独立复现验收尚未结项。现有包可核对本轮镜像身份、运行命令、输出、外层退出码、原始错误调度和单任务策略读回。按[独立复现结项条件](history/week2-reproducibility.md#7-封存交付与结项条件)，仓库现有记录仍不足以核实以下项目。
 
 - 重跑容器的源码工作树状态、预编译对象和最终 `df` 的可核对身份。
 - PERIOD 工作线程的实际调度系统调用跟踪。单任务策略读回的适用范围是该次检查。

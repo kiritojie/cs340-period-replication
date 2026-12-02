@@ -1,5 +1,8 @@
 # 第二周 doubleFree 证据审计与补采说明
 
+> Historical record: this preserves the plan/audit status at its original date.
+> Current reproduction: [root README](../../README.md#quick-start).
+
 ## 说明
 
 - 日期：2026-11-14（Asia/Shanghai）；归属：第二周证据整理。
@@ -23,7 +26,7 @@
 | 探索结果 | 第 78–105 行：6 次、首次第 3 次、错误 4 次、超时 0 次 | 原始 Errors 文件和各文件摘要；保留错误 stderr |
 | 运行时间 | 驱动打印 Total Time `00:00:00.34745` | 只是该驱动内部时间字段，不能当构建时间或论文性能比较 |
 | 回放 | `doubleFree-replay.log` 第 30–32 行给出 `-r out_df_1/Errors/000001_0000003_double-free ./df`；第 2、28 行为 ASan double-free | 输入文件原件、输入摘要、同一二进制身份、完整命令和外层退出码 |
-| 源码版本 | `environment.txt` 的 HEAD 为 `b6f72a7…` | 工作树状态、tracked diff、预编译对象和工具摘要；见[版本核对](official-code-analysis.md#version-comparison) |
+| 源码版本 | `environment.txt` 的 HEAD 为 `b6f72a7…` | 工作树状态、tracked diff、预编译对象和工具摘要；见[版本核对](../official-code-analysis.md#version-comparison) |
 | 调度 | 示例成功、日志未显示调度系统调用错误，是间接证据 | 当前同容器 syscall 成功/策略读回、实际 PERIOD 路径；见[调度能力补证](#deadline-check) |
 
 ### 已观察到的 6 个控制台调度

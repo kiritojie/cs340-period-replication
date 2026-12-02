@@ -1,76 +1,162 @@
-# Table 2 RQ1: Final Submission
+# Final Repository Submission and Acceptance
 
-**Review entry: [Table 2 RQ1 results](README.md). Submit manually in GitHub Desktop; no Commit or Push has been performed.**
+Status: repository organization completed; third-party verdict **PASS WITH LIMITATIONS**.
+The December 2 organization pass used baseline `origin/main`
+`9efef2b52257fe496e81e985fcd901c89668dc54` on December 2, 2026.
+The organization audit records the state observed during that pass; repository
+history is authoritative for subsequent publication. History and existing tags
+are preserved.
+Scientific results, original evidence, vendor sources and frozen configuration are preserved.
 
-## Before and after
+## Current delivery
 
-| Item | Previous selection | Readable selection |
+The [root README](../../README.md) is the English artifact homepage and portable
+quick-start entry. The [formal report](FINAL_REPORT.md) covers the 24-round RQ1
+cohort; [reproduction commands](REPRODUCTION_COMMANDS.md) cover offline restoration,
+environment deviations and historical full-study prerequisites.
+Other cohorts and four members' contributions remain separately attributed.
+
+The former GIT_SYNC.md is merged into this document. The 121-file submission
+inventory and staging allowlist described a November 25 proposal; they are
+removed as obsolete intermediate submission aids. Repository history and the
+recorded baseline identify the submitted changes. Historical audits remain
+dated records, not claims about later working trees.
+
+## Organization changes
+
+The following inventory describes the December 2 organization snapshot, before
+publication-only edits. Counts include existing tracked files plus nonignored
+new files, excluding deleted paths, .git, caches and empty local draft directories:
+
+| Area | Before | After |
 | --- | ---: | ---: |
-| Proposed new/changed files | 240 | 121 |
-| Total bytes | 15,492,369 | 19,408,585 |
-| Total MB (decimal) | 15.492 | 19.409 |
-| Freeze records / review patches visible | 81 | 3 FREEZE identities |
-| Final batch files visible | 65 | 26, including all final statistics and plots |
-| Original report/document group visible | 19 | 13 retained, plus 3 navigation/audit documents |
-| Evidence packages | 1 | 2 |
+| Total files | 1,394 | 1,392 |
+| docs/ files | 1,297 | 1,295 |
+| scripts / orchestration / tests / config / patches | 51 / 18 / 22 / 1 / 2 | unchanged |
+| README size | 33,128 bytes | 15,316 bytes (53.77% smaller) |
 
-The visible change count falls by **119 files (49.58%)**. The package bytes increase because the historical archive also supplies 51 original checkpoint artifacts omitted by the previous text-only package. Those artifacts are needed for the original hashes and frozen-pilot prerequisite; none was rebuilt. Both the total payload and every file remain below **50,000,000 bytes**.
+Three historical documents move into docs/history/; three obsolete submission
+aids are removed and one machine-readable audit is added. All other directory
+counts remain unchanged. The audit includes the full modified-path list.
 
-## Suggested submission
+| Before | After / reason |
+| --- | --- |
+| Long README with repeated results, weekly progress and update history | English artifact homepage with one result summary and direct study links |
+| docs/week1-results.md | [docs/history/week1-results.md](../history/week1-results.md): dated weekly status |
+| docs/week2-reproducibility.md | [docs/history/week2-reproducibility.md](../history/week2-reproducibility.md): historical evidence audit and commands |
+| docs/reproduction-plan.md | [docs/history/reproduction-plan.md](../history/reproduction-plan.md): initial plan, explicitly historical |
+| Separate GIT_SYNC.md | Current integration instructions below; obsolete remote hashes removed |
+| submission-files.csv and staging-paths.txt | Removed obsolete proposed-staging lists; use actual working-tree diff |
+| Quick check deletes its default evidence path | Atomic fresh output, existing-path refusal, aggregate failure status, sealed evidence |
+| Mutable image tag in root Quick Start | Exact existing registry manifest digest |
+| Duplicate .gitattributes CVE rule | One rule; independent December 2 evidence additionally protected with -text |
 
-| Category | Files | Bytes |
-| --- | ---: | ---: |
-| Code, configuration and tests | 71 | 893,993 |
-| Final batch, statistics and charts | 26 | 147,663 |
-| README and Git rules | 3 | 30,349 |
-| Raw evidence and historical archives | 2 | 17,715,152 |
-| Report, navigation and audit documents | 16 | 136,014 |
-| Visible frozen identities | 3 | 485,414 |
-| **Total** | **121** | **19,408,585** |
+Scientific reports remain directly under docs/, final RQ1 reports in this
+directory, and raw data under docs/results/. No scientific cohort is merged,
+relabelled or relocated. Ignored local presentation directories are not part of
+the submitted file inventory.
 
-Exact paths and sizes: [submission-files.csv](submission-files.csv). Optional CLI allowlist: [staging-paths.txt](staging-paths.txt). Unchanged tracked files covered by a directory pathspec are not additional changes. GitHub Desktop Changes should correspond to this new/modified selection; a later teammate update or local edit can change the count.
+## Course requirements
 
-## What stays directly readable
+Source actually read: `2609_CS340_Research_Paper_Replication.pdf`, five pages,
+from the teacher's course folder. Page 3 defines weekly Sunday 23:59 checks and
+ID/full-name commit subjects; page 4 defines the following repository rubric.
+The PDF itself is not copied into the public repository.
 
-- One [English report](FINAL_REPORT.md), with direct [Reproduction Setup](FINAL_REPORT.md#reproduction-setup), [Results](FINAL_REPORT.md#results) and [Critical Analysis](FINAL_REPORT.md#critical-analysis) anchors for the group report.
-- [Paper vs. Ours](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/paper-vs-ours.md), [exact deltas CSV](paper-vs-ours.csv), [Mean / sample SD](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/report.md), and all [24 observations](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/per-round.csv).
-- All [five SVGs and their exact data](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/charts/README.md); final scientific data are not hidden solely in ZIP.
-- All runnable sources, configuration, tests and pinned vendor bytes, plus the three original FREEZE identities and current [source identities](source-identities.json).
-- [Complete restoration, offline checking and experiment commands](REPRODUCTION_COMMANDS.md). Experiment commands are documentation only; no new live run was performed.
+| Criterion | Weight | Evidence and remaining limits |
+| --- | ---: | --- |
+| Weekly Commits | 30% | Existing meaningful commits span November 8–December 2. Earliest commit is November 8; the assignment begins checks at team formation (October 25). Earlier weekly progress is absent from this history. Local author/committer dates do not prove push deadlines; missing weeks cannot be recovered |
+| Reproducibility and Environment | 25% | README-only small Parallel/Serial build/run was independently demonstrated on December 2; official registry digest, source and tool versions are recorded. The full frozen 24-round study still depends on original machine/container state. Kernel comes from host, not image |
+| README and Code Quality | 25% | English overview, build script, commands, outputs/runtimes, source/modified-file map, original MIT license, environment deviations and evidence links. No framework or scheduling algorithm refactor |
+| Individual Contributions | 10% | Four substantive author accounts and student IDs retained; README links their reports and datasets. This does not independently prove GitHub account ownership |
+| Commit Quality and Repository Management | 10% | Ignore/EOL rules, current size/credential/artifact checks and preserved history. Historical ZIP contains build artifacts; some old subjects omit required ID/full name or useful descriptions. v1.0 is not the current HEAD |
 
-## What was archived
+The written report and presentation are separately graded deliverables.
+The teacher also requires the report as an English PDF, with contribution and AI
+usage statements. This repository-only pass does not claim those separate
+deliverables are submitted.
 
-- 78 of the old 81 visible freeze/patch files: historical source snapshots, early six/twelve-round statistics, checkpoint notes/checksums and review diffs. All 81 originals are preserved; three key identities remain directly visible.
-- 39 launcher/preflight files from the final batch, retaining exact bytes and the original complete batch snapshot.
-- Three preparation reports and three superseded inventory/Git/check snapshots. The 19 original documentation files had no exact byte duplicates; archival follows historical purpose, not an assumption that similarly named reports are identical.
-- Exact before-readability reports, README, Git rules and the original submission manifest are preserved in a separate snapshot namespace. Current documentation is not overwritten during restoration.
+## Evidence integrity
 
-Nothing was deleted or moved from the local original trees. Ignored expanded historical files remain on disk. The archive additionally preserves two pilot source versions that differ from the current source, rather than reconstructing them from newer files.
+The December 2 clean-container evidence (including its README and SHA256SUMS),
+WSL2 supplement, all experiment logs/results, frozen configuration, FREEZE
+descriptors and original archives retain their baseline bytes. Only the editable
+submission-document manifest in this directory is refreshed to match updated
+documentation and removed obsolete entries. Its previous Git version and hashes
+remain available in history and the [audit record](../repository-audit.json);
+experiment manifests are not resealed.
 
-## Evidence integrity and reproduction
+A normal checkout has 39 final-batch launcher/preflight entries stored in the
+history ZIP, rather than expanded on disk. Therefore a direct
+`sha256sum -c docs/results/.../SHA256SUMS` from the wrong directory or without
+restoration is not an acceptance check. The complete original manifest is
+preserved. The [safe restore procedure](REPRODUCTION_COMMANDS.md#restore-evidence-without-overwriting)
+restores missing bytes without overwriting; the statistics/chart manifests are
+directly checkable from their own directories.
 
-See [ARCHIVE.md](ARCHIVE.md) for package contents, SHA256 and safe restoration. The original text ZIP is unchanged. The companion history ZIP closes its omitted-artifact coverage after restoration. Historical experiment/checkpoint SHA manifests were not rewritten; only this current submission-document SHA manifest is refreshed after archiving its previous version.
+The current pass restores only archived evidence into an isolated temporary
+directory, with no second Git checkout and no target execution. Its checks
+verify all 63 restored formal/freeze manifests (16,688 entries), regenerate the
+24-row/eight-group report, and compare numeric values with committed statistics.
+This is offline data verification, not a new experiment or clean-machine run.
 
-Validated in an isolated restored directory:
+## Historical archive: unresolved course conflict
 
-- 6,966 original repository files restored without overwriting local evidence.
-- 63 experiment/freeze SHA manifests, covering 16,688 entries, PASS.
-- The existing frozen-pilot prerequisite PASS, including the original pilot work binaries.
-- The unchanged offline report writer returns 24 valid rounds, zero invalid attempts and three budget-censored observations. All eight group records agree with the frozen result (maximum numeric difference 1.12e-16).
-- All five SVG texts reproduce from the regenerated group statistics after normal newline decoding. Pixel rendering is not claimed.
-- 83 source/config/test/orchestration files, 64 frozen harness identities and 504 existing tracked teammate data files are unchanged.
-- Navigation checks find no new broken local links or links into ignored files. The 11 existing teammate links absent from this checkout remain preserved for remote integration.
+`docs/evidence/table2-rq1-history-20261125.zip` contains 49 identified ELF,
+LLVM bitcode or NumPy intermediate artifacts. Their exact paths, sizes and
+SHA256 values are in the audit record. Some are referenced by original
+SHA256SUMS and the frozen-pilot prerequisite; deleting them would invalidate
+that evidence. Archive size below 50 MB does not satisfy the separate course
+prohibition on build outputs. **The original ZIP is retained unchanged.**
 
-The pilot parent permission manifest predates the later pilot subdirectory. Its existing gate correctly verifies its declared entries and the two later pilot manifests separately; it is not resealed to cover subsequently appended files. Offline restoration is not a claim of a new Linux/container execution.
+Proposed lossless migration, requiring owner confirmation before removal:
 
-The detailed verification record is [readability-audit.json](readability-audit.json). Existing raw [round audit](audit-details.json) and [chart audit](charts-audit.json) remain available.
+1. Copy the entire original ZIP unchanged to owner-controlled durable artifact
+   storage outside the source tree; retain its original SHA256
+   `5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d`.
+2. Verify the uploaded bytes, all member hashes and a complete offline restore,
+   including the frozen-pilot binaries, before removing any repository copy.
+3. Publish a separately named text-only derivative, plus a retrieval/merge map
+   that reconstructs every original repository-relative path and checksum.
+   Update restore documentation to consume both packages; preserve all original
+   experiment manifests and identify the derivative with its own SHA256.
+4. Review the change manually with the teaching team: ordinary deletion in a
+   future commit does not erase already committed binaries from Git history.
+   History rewriting and existing tag movement remain outside authorization.
 
-## GitHub Desktop
+No external upload, new Release, archive replacement or evidence deletion was
+performed during this task.
 
-Inspect Changes and the inventory, review README/.gitattributes/.gitignore, then commit manually. [GIT_SYNC.md](GIT_SYNC.md) describes normal Fetch/Merge and conflict preservation for teammate CPU Affinity and Table 2 contributions. This cleanup did not perform a Git merge. No Force Push, reset --hard or discard changes is needed.
+## Verification record
 
-Suggested Commit Message:
+Actual commands, exit codes, outputs, inventories and protected identities are
+in [repository-audit.json](../repository-audit.json). Scientific experiments were
+not run. Existing unit tests use synthetic data/mocked processes. Skipped tests
+are reported as skipped, not passed. Script safety checks use mocks and original
+archived stdout, without compiling or executing a benchmark.
 
-~~~text
-Finalize Table 2 RQ1 results and streamline evidence navigation
-~~~
+The independent Antigravity review is recorded there and summarized in the
+final handoff. No new clean-container execution is claimed for the safety-edited
+script; its existing December 2 evidence describes the earlier script version.
+Offline tests are verified with Python 3.12. Independent review found that
+Python 3.14 fails the frozen preflight tests because it removes the legacy AST
+API; documentation now selects Python 3.12, with no change to protected code.
+
+## Git provenance and preserved limitations
+
+Fetch was actually performed on December 2 before editing. Local main and
+origin/main were identical at `9efef2b`; no merge was required, and the original
+working tree was clean. Teammates' latest E2E checksums and CPU-count supplement
+were therefore already included.
+
+Existing v1.0 points to `c682f2c`; v1.1 points to `00df91c`. Both are preserved
+and identify earlier snapshots. Neither includes `198d50f`, `9efef2b` or the
+organization revision. The course requests final-version v1.0; this remains a
+disclosed limitation requiring an owner/teaching-team decision. Authors, dates
+and historical subjects retain their original values.
+
+Organization commit subject convention:
+
+```text
+1240011062 叶浩铭: finalize repository organization, documentation, and evidence navigation
+```

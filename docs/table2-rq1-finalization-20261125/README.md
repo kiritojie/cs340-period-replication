@@ -14,7 +14,7 @@ The RQ1 claim is supported within this four-variant cohort. This is a partial nu
 | Complete commands and prerequisites | [REPRODUCTION_COMMANDS.md](REPRODUCTION_COMMANDS.md) |
 | All 24 observations | [Per-round CSV](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/per-round.csv) · [Censoring](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/censored.csv) · [Anomalies](../results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/anomalies.csv) |
 | Original evidence and historical records | [Evidence index, archive contents and safe restoration](ARCHIVE.md) |
-| Submission and GitHub Desktop | [Final inventory and before/after comparison](SUBMISSION.md) · [Git integration notes](GIT_SYNC.md) |
+| Submission and GitHub Desktop | [Current submission status and Git integration](SUBMISSION.md) |
 
 For the group report, copy the three sections from the single English source: [Reproduction Setup](FINAL_REPORT.md#reproduction-setup), [Results](FINAL_REPORT.md#results), and [Critical Analysis](FINAL_REPORT.md#critical-analysis). Their tables and qualifications are kept together; there are no separate section copies to reconcile.
 

@@ -1,18 +1,44 @@
 #!/usr/bin/env bash
 # Clean-container end-to-end README verification for Table 2 RQ1 (Parallel vs. Serial).
-# Runs inside a fresh least-privilege `wcventure/period:stable` container with zero host-specific paths.
+# Runs inside the pinned least-privilege container documented in the root README.
 # Usage from repository root:
 #   docker run --rm --cap-drop=ALL --cap-add=SYS_NICE --security-opt=no-new-privileges:true \
-#     -v "$(pwd):/repo" wcventure/period:stable bash /repo/scripts/verify_readme_rq1_e2e.sh
+#     -v "$(pwd):/repo" wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc \
+#     bash /repo/scripts/verify_readme_rq1_e2e.sh
 set -euo pipefail
 
 export ROOT_DIR="${PERIOD_ROOT:-/workdir/PERIOD}"
 export PATH="$ROOT_DIR/clang+llvm/bin:$PATH"
 export LD_LIBRARY_PATH="$ROOT_DIR/clang+llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-OUT_DIR="${OUT_DIR:-/repo/docs/results/readme-e2e-verification}"
-rm -rf "$OUT_DIR"
-mkdir -p "$OUT_DIR"
+if [[ -n "${OUT_DIR:-}" ]]; then
+  [[ "$OUT_DIR" = /* ]] || { echo "OUT_DIR must be an absolute, new path" >&2; exit 2; }
+  mkdir -p "$(dirname "$OUT_DIR")"
+  mkdir "$OUT_DIR" || { echo "Refusing to reuse OUT_DIR: $OUT_DIR" >&2; exit 2; }
+else
+  mkdir -p /repo/results
+  OUT_DIR="$(mktemp -d /repo/results/readme-e2e-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX)"
+fi
+echo "Evidence output: $OUT_DIR"
+finish() {
+  local status=$?
+  trap - EXIT
+  printf '%s\n' "$status" > "$OUT_DIR/script-exit-code.txt"
+  if ! (cd "$OUT_DIR" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS); then
+    [[ "$status" -ne 0 ]] || status=1
+    printf '%s\n' "$status" > "$OUT_DIR/script-exit-code.txt"
+    rm -f "$OUT_DIR/SHA256SUMS" || true
+    echo "Failed to generate SHA256SUMS; evidence retained (exit $status)" >&2
+  fi
+  exit "$status"
+}
+trap finish EXIT
+overall_rc=0
+
+expected_commit=b6f72a7b06d01ffa7114b640312873ec2578a5ea
+[[ "$(git -C "$ROOT_DIR" rev-parse HEAD)" = "$expected_commit" ]] || {
+  echo "Unexpected PERIOD source commit; see root README" >&2; exit 2;
+}
 
 {
   echo "utc_started        : $(date -u +%FT%TZ)"
@@ -80,7 +106,7 @@ run_one() {
     local cmd="python3 -u /repo/scripts/run_scheduler_comparison.py --scheduler $sched --period-root $ROOT_DIR --depth 3 --budget 10000 --abi-proof $prog_out/abi-proof.json --permission-proof $OUT_DIR/permission-proof.json --metadata $run_dir/metadata.json -- ./$prog"
     echo "$cmd" > "$run_dir/command.txt"
 
-    local t0 t1 rc wall_s clean_out scheds errs tos first_er
+    local t0 t1 rc wall_s clean_out scheds errs tos first_err
     t0="$(date +%s%N)"
     set +e
     python3 -u /repo/scripts/run_scheduler_comparison.py \
@@ -102,6 +128,7 @@ run_one() {
 
     clean_out="$(sed 's/\x1b\[[0-9;]*m//g' "$run_dir/stdout.log")"
     scheds="$(echo "$clean_out" | grep -oE '^test [0-9]+' | tail -1 | grep -oE '[0-9]+' || true)"
+    [[ -z "$scheds" ]] || scheds="$((10#$scheds))"
     errs="$(echo "$clean_out" | grep -m1 -oE 'Total Error Interleavings: [0-9]+' | grep -oE '[0-9]+$' || true)"
     tos="$(echo "$clean_out" | grep -m1 -oE 'Total Timeouts Interleavings: [0-9]+' | grep -oE '[0-9]+$' || true)"
     first_err="$(echo "$clean_out" | grep -m1 -oE 'Errors/000001_[0-9]+' | sed -E 's/.*000001_0*([0-9]+)/\1/' || true)"
@@ -109,6 +136,15 @@ run_one() {
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
       "$prog" "$sched" "$rc" "${scheds:-NA}" "${errs:-NA}" "${tos:-NA}" "${first_err:-NA}" "$wall_s" "$bin_sha" >> "$SUMMARY"
     echo "  [$prog $sched] rc=$rc first=${first_err:-NA} scheds=${scheds:-NA} errs=${errs:-NA} to=${tos:-NA} wall=${wall_s}s"
+    if [[ "$rc" -ne 0 ]]; then
+      overall_rc=1
+    fi
+    local expected_counts="27/6/0/6"
+    [[ "$sched" = parallel ]] || expected_counts="30/10/0/10"
+    if [[ "$scheds/$errs/$tos/$first_err" != "$expected_counts" ]]; then
+      echo "Verification failed for $sched: expected schedules/errors/timeouts/first=$expected_counts" >&2
+      overall_rc=1
+    fi
   done
 }
 
@@ -116,3 +152,4 @@ run_one "reorder_3" "reorder_3_bad"
 
 echo "===== Summary ====="
 cat "$SUMMARY"
+exit "$overall_rc"

@@ -1,6 +1,35 @@
 # Reproduction Commands and Offline Review
 
+## Current portable entry point
+
+For the independently demonstrated clean-container `reorder_3_bad` Parallel/Serial
+check, follow the [root Quick Start](../../README.md#quick-start). It pins the
+registry image digest, builds in a disposable container, and writes new evidence
+under ignored root `results/`. The original December 2 evidence remains unchanged.
+This check is distinct from the original 24-round formal cohort described below.
+
+## Paper vs. Ours environment deviations
+
+The paper's §4.1.3 specifies Xeon Silver 4214, Ubuntu 18.04, GCC 7.5,
+LLVM 10.0, ten invocations, depths 5 (CVE) / 3 (SCTBench), and budget 10,000.
+
+| Item | Paper | Ours | Reason / implication |
+| --- | --- | --- | --- |
+| Hardware | Xeon Silver 4214 workstation | Formal: i9-14900HX, 32 logical CPUs; independent: i7-10510U, eight logical CPUs | Available hosts; no cross-host timing equivalence claimed |
+| OS and kernel | Ubuntu 18.04; exact kernel not specified in §4.1.3 | Ubuntu 18.04.5 container on WSL2 `6.18.58.1-microsoft-standard-WSL2` | Available Linux layer; host kernel is recorded separately from image |
+| Compiler | GCC 7.5 / LLVM 10.0 | GCC 7.5.0 / Clang 10.0.0 | Same major/minor toolchain from official image |
+| Repetitions | Ten per program/technique | Formal RQ1: three per mode; historical scaling and CVE studies: ten | Reduced formal scope; cohorts remain separate |
+| Workloads | Table 2 SCTBench suite / Table 1 CVEs | Four Table 2 reorder variants / ten Table 1 CVEs | Explicit partial Table 2 coverage; image supplies unchanged workloads |
+| Bounds | SCTBench depth 3, CVE depth 5; 10,000 schedules | Same study-specific depths and budget | Matched count comparisons; ND remains budget-censored |
+| ABI and driver | Original artifact | DWARF-verified 3964-entry shared-memory adapter and common driver | Repair measured source/runtime mismatch; preserve scheduling algorithms |
+| Container permissions | Upstream usage recommends privileged container | Formal/quick check: SYS_NICE only with no-new-privileges; historical extensions retain their recorded privileged setting | Verify minimum necessary scheduling access; do not rewrite historical provenance |
+| Time measurements | Original workstation | Driver footer and external wall time with tracing overhead | Report separately; do not infer paper speedup from host-dependent times |
+
 Reading and verifying existing evidence requires Python and this checkout.
+Use Python 3.12 for offline review and unit tests (the version verified in this
+pass). Python 3.14 removes the legacy AST API used by the hash-bound preflight
+code and fails those tests. In historical commands below, select the appropriate
+interpreter explicitly; the original container's Python 3.6.9 is unchanged.
 Executing experiments additionally requires the original x86_64 Ubuntu/WSL2
 environment, fixed Podman image/container, permissions, pinned source/products
 and unchanged runtime identities. No experiment is needed for grading or report

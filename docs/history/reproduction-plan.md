@@ -1,5 +1,8 @@
 # 第一周复现范围与后续实验计划
 
+> Historical record: this preserves the plan/audit status at its original date.
+> Current reproduction: [root README](../../README.md#quick-start).
+
 日期：2026-11-07。官方源码固定为 [`cb8deb9a176e5bb292d70d46557dd61dc0e98069`](https://github.com/wcventure/PERIOD/commit/cb8deb9a176e5bb292d70d46557dd61dc0e98069)。本组仓库只维护分析、检查脚本和可审核的小型证据；官方源码与下载资源放在仓库外，或被忽略的 `external/` 中。
 
 ## 分阶段目标与验收

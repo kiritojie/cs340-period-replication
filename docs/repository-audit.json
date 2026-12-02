@@ -1,0 +1,2653 @@
+{
+  "schema": "cs340-final-repository-audit-v1",
+  "date": "2026-12-02",
+  "status": "PASS: repository organization and offline acceptance completed; documented course limitations remain",
+  "repository": {
+    "root": "<REPO_ROOT>",
+    "branch": "main",
+    "remote": "https://github.com/kiritojie/cs340-period-replication.git",
+    "baseline_head": "9efef2b52257fe496e81e985fcd901c89668dc54",
+    "fetch": {
+      "command": "git fetch origin",
+      "exit_code": 0,
+      "divergence_command": "git rev-list --left-right --count HEAD...origin/main",
+      "output": "0\\t0",
+      "working_tree_before": "clean",
+      "action": "Already identical; no merge needed"
+    },
+    "tags_before": "f269770c621c87db5e2a5f9a152863792af3d92e refs/tags/doublefree-evidence-20261115\naf4a50b8ae7c12624dd26b95c80edf9b0fd44ab7 refs/tags/v1.0\n3419e9519d89ed8f4036485346030b2552e2e4da refs/tags/v1.1\n",
+    "tags_after": "f269770c621c87db5e2a5f9a152863792af3d92e refs/tags/doublefree-evidence-20261115\naf4a50b8ae7c12624dd26b95c80edf9b0fd44ab7 refs/tags/v1.0\n3419e9519d89ed8f4036485346030b2552e2e4da refs/tags/v1.1\n",
+    "index_changed": false,
+    "commit_push_release_performed": false
+  },
+  "course_pdf": {
+    "path": "<COURSE_MATERIALS>/2609_CS340_Research_Paper_Replication.pdf",
+    "sha256": "d129642a953ab1ecd7c27bf67dc667887867ec4045b72917bedaf6b76cc2666c",
+    "pages": 5,
+    "read": "All pages extracted with pypdf; page 4 rendered and visually inspected",
+    "rubric": {
+      "Weekly Commits": 30,
+      "Reproducibility and Environment": 25,
+      "README and Code Quality": 25,
+      "Individual Contributions": 10,
+      "Commit Quality and Repository Management": 10
+    }
+  },
+  "inventory": {
+    "before_files": 1394,
+    "before_counts": {
+      ".gitattributes": 1,
+      ".gitignore": 1,
+      "README.md": 1,
+      "config": 1,
+      "docs": 1297,
+      "orchestration": 18,
+      "patches": 2,
+      "scripts": 51,
+      "tests": 22
+    },
+    "moved": [
+      {
+        "from": "docs/week1-results.md",
+        "to": "docs/history/week1-results.md"
+      },
+      {
+        "from": "docs/week2-reproducibility.md",
+        "to": "docs/history/week2-reproducibility.md"
+      },
+      {
+        "from": "docs/reproduction-plan.md",
+        "to": "docs/history/reproduction-plan.md"
+      }
+    ],
+    "added_excluding_moves": [
+      "docs/repository-audit.json"
+    ],
+    "removed_excluding_moves": [
+      "docs/table2-rq1-finalization-20261125/GIT_SYNC.md",
+      "docs/table2-rq1-finalization-20261125/staging-paths.txt",
+      "docs/table2-rq1-finalization-20261125/submission-files.csv"
+    ],
+    "modified": [
+      ".gitattributes",
+      "README.md",
+      "docs/official-code-analysis.md",
+      "docs/table2-rq1-finalization-20261125/README.md",
+      "docs/table2-rq1-finalization-20261125/REPRODUCTION_COMMANDS.md",
+      "docs/table2-rq1-finalization-20261125/SHA256SUMS",
+      "docs/table2-rq1-finalization-20261125/SUBMISSION.md",
+      "docs/week2-doublefree.md",
+      "docs/week3-independent-reproduction.md",
+      "scripts/verify_readme_rq1_e2e.sh"
+    ],
+    "README_bytes_before": 33128,
+    "README_bytes_after": 15316,
+    "new_audit_file": "docs/repository-audit.json",
+    "after_files": 1392,
+    "after_counts": {
+      "docs": 1295,
+      ".gitattributes": 1,
+      ".gitignore": 1,
+      "README.md": 1,
+      "config": 1,
+      "orchestration": 18,
+      "patches": 2,
+      "scripts": 51,
+      "tests": 22
+    },
+    "snapshot_scope": "December 2 organization snapshot, before publication-only edits"
+  },
+  "integrity_policy": {
+    "scientific_data_and_frozen_config": "All 1285 protected current original files remain byte-identical; archives and experiment manifests unchanged",
+    "editable_document_manifest": {
+      "path": "docs/table2-rq1-finalization-20261125/SHA256SUMS",
+      "original_sha256": "ca768d0032747dc8d580511a7ca0bc6c3276b44a8637c78dc29c5be0caa72577",
+      "original_contents": "9a18563fa5dbe875b24d4d7f8d1e8aa3461256d239f0c80f0f316c77516a188e  ARCHIVE.md\n6ad0c8b9c4fa9169ff537d60f0723b1dc648291e28d76ed2169cff000fbc77a0  audit-details.json\n1f6b83653205fec382477b53ecfcd12e10a16ad88883a2388edb390c19b0bd36  charts-audit.json\n08d2f0ce4b301c82778ab6eb6df754d8c63f692d89dc212627c06bb95017c713  evidence-archive.json\n94f089b1ed5223b6c4ca77174044b9e776a45453b128e21df17d52c853379e2b  FINAL_REPORT.md\n7c7873e683c3e22fe1afa099b58fe350097cdf0d5dd4f10f086aefe4ea7328f3  GIT_SYNC.md\n60754e3d8e8b396412401f6d90c6c42aace10b557c61403779bf0e8ade36e6cf  paper-vs-ours.csv\n72c9ff5db5f048d50362bd86508cb9333e587cf8334e15151493e97a28d9fd87  readability-audit.json\n51bd020f1a48102f003b733940b52e9103a202f160c919a1938f31d63a8f962c  README.md\nf4a2de2c63baca8f9173b9ccec9fb4d78292fbfe29c89ac7e45674bec2242674  REPRODUCTION_COMMANDS.md\n96044030844efe099c896272d5e2685b8c1aba4d51f27f25d83ca718d6637b26  source-identities.json\n7762a417466543beb8ce25e9c69e13d313ca81ffd460c86b7d952929b87200a8  staging-paths.txt\nec29e3bfc1203c8b57f6c2abe908598784e0704e9282dcb807373551d4c6a331  submission-files.csv\neb4218e3a01766ee53af90af1d2920bdce87389ffcf22073f5fbbd8dc3ff6b5f  SUBMISSION.md\n",
+      "change": "Refresh only 3 changed document hashes; remove 3 obsolete submission-aid entries"
+    },
+    "no_scientific_experiment": true,
+    "no_core_schedule_change": true,
+    "no_frozen_config_change": true
+  },
+  "checks": {
+    "unit-tests": {
+      "command": "python3 -B -m unittest discover -s tests",
+      "exit_code": 0,
+      "output": ".....................................................BLOCKED: <TMPDIR>/period-synthetic-corrected-baseline-u_4dlvln/comparison-1.json\nBLOCKED: <TMPDIR>/period-synthetic-corrected-baseline-u_4dlvln/comparison-2.json\nBLOCKED: <TMPDIR>/period-synthetic-corrected-baseline-xdfouxpg/comparison-1.json\nPASS: <TMPDIR>/period-synthetic-corrected-baseline-nn3e71ed/comparison-1.json\nEvidence: <TMPDIR>/period-mocked-podman-bridge-c0y6bq_3/evidence/table2-rootful-resume-20261202T222527-rkr5yfwq\nFinal status: INSPECTED_NO_BENCHMARK\nEvidence: <TMPDIR>/period-mocked-podman-bridge-c0y6bq_3/evidence/table2-rootful-resume-20261202T222527-rkr5yfwq\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-r3di3pw8/evidence/table2-rootful-resume-20261202T222527-j1ifinyw\nBLOCKED: ValueError: startup may execute a historical experiment; not starting this container\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-r3di3pw8/evidence/table2-rootful-resume-20261202T222527-j1ifinyw\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-x__y6g4x/evidence/table2-rootful-resume-20261202T222527-5i13sdqu\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-x__y6g4x/evidence/table2-rootful-resume-20261202T222527-5i13sdqu\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-yrpqcc3m/evidence/table2-rootful-resume-20261202T222527-epic60mi\nBLOCKED: ValueError: container does not use the confirmed existing image\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-yrpqcc3m/evidence/table2-rootful-resume-20261202T222527-epic60mi\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-cpdzmfc0/evidence/table2-rootful-resume-20261202T222527-jk0cjj86\nBLOCKED: ValueError: original experiment container was not found; v2 is not selected automatically\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-cpdzmfc0/evidence/table2-rootful-resume-20261202T222527-jk0cjj86\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-upos8xrl/evidence/table2-rootful-resume-20261202T222527-timxz7f1\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-upos8xrl/evidence/table2-rootful-resume-20261202T222527-timxz7f1\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-ld2bqqip/evidence/table2-rootful-resume-20261202T222527-tn2j8z1t\nBLOCKED: ValueError: original experiment container was not found; v2 is not selected automatically\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-ld2bqqip/evidence/table2-rootful-resume-20261202T222527-tn2j8z1t\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-gkrrzt87/evidence/table2-rootful-resume-20261202T222527-z1svftcb\nBLOCKED: ValueError: synthetic copy-existing-config failed\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-gkrrzt87/evidence/table2-rootful-resume-20261202T222527-z1svftcb\n................<REPO_ROOT>/scripts/table2_scheduler_preflight.py:234: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.Num):\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:237: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  result[target.id] = statement.value.n\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:243: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  return node.n\n................................ssss.........<REPO_ROOT>/scripts/table2_scheduler_preflight.py:234: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.Num):\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:237: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  result[target.id] = statement.value.n\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:243: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  return node.n\n.........................................<REPO_ROOT>/scripts/table2_scheduler_preflight.py:234: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.Num):\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:237: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  result[target.id] = statement.value.n\n............................................\n----------------------------------------------------------------------\nRan 206 tests in 1.801s\n\nOK (skipped=4)\n",
+      "interpreter": {
+        "executable": "<PYTHON_3_12_EXECUTABLE>",
+        "version": "3.12.8 (v3.12.8:2dc476bcb91, Dec  3 2024, 14:43:19) [Clang 13.0.0 (clang-1300.0.29.30)]"
+      }
+    },
+    "orchestration-tests": {
+      "command": "python3 -B -m unittest discover -s orchestration/tests",
+      "exit_code": 0,
+      "output": "........................................s..s....\n----------------------------------------------------------------------\nRan 48 tests in 0.117s\n\nOK (skipped=2)\n",
+      "interpreter": {
+        "executable": "<PYTHON_3_12_EXECUTABLE>",
+        "version": "3.12.8 (v3.12.8:2dc476bcb91, Dec  3 2024, 14:43:19) [Clang 13.0.0 (clang-1300.0.29.30)]"
+      }
+    },
+    "shell-syntax": {
+      "command": "bash -c 'for script in scripts/*.sh; do bash -n \"$script\" || exit; done'",
+      "exit_code": 0,
+      "output": ""
+    },
+    "wsl-statistics": {
+      "command": "python3 -B scripts/extension_wsl_significance.py docs/results/extension-wsl-cores",
+      "exit_code": 0,
+      "output": "| Comparison | Group A (n) | Group B (n) | U_min | Exact two-sided p | Cliff's delta |\n| --- | :---: | :---: | :---: | :---: | :---: |\n| reorder_5_bad: 2 cores vs 8 cores (pooled, n=8 vs 8) | 8 | 8 | 8.0 | 0.005750 | -0.750 |\n| reorder_5_bad: 2 cores vs 8 cores (main only, n=5 vs 5) | 5 | 5 | 5.0 | 0.126984 | -0.600 |\n| reorder_5_bad: 2 cores (pooled) vs 4 cores (n=8 vs 5) | 8 | 5 | 5.0 | 0.021756 | -0.750 |\n| reorder_10_bad: 2 cores vs 8 cores (pooled, n=5 vs 5) | 5 | 5 | 0.0 | 0.007937 | -1.000 |\n| reorder_10_bad: 2 cores vs 4 cores (pooled, n=5 vs 5) | 5 | 5 | 0.0 | 0.007937 | -1.000 |\n| reorder_10_bad: 4 cores vs 8 cores (pooled, n=5 vs 5) | 5 | 5 | 11.0 | 1.000000 | -0.120 |\n| reorder_10_bad: 2 cores vs 8 cores (main only, n=3 vs 3) | 3 | 3 | 0.0 | 0.100000 | -1.000 |\n| reorder_10_bad: 2 cores vs 4 cores (main only, n=3 vs 3) | 3 | 3 | 0.0 | 0.100000 | -1.000 |\n| reorder_10_bad: 4 cores vs 8 cores (main only, n=3 vs 3) | 3 | 3 | 3.0 | 1.000000 | -0.333 |\n"
+    },
+    "evidence-audit": {
+      "command": "python3 -B /tmp/cs340-audit-evidence.py",
+      "exit_code": 0,
+      "archives": [
+        {
+          "path": "docs/evidence/table2-rq1-evidence-20261125.zip",
+          "sha256": "8e0540ed36a3a9b2e5b38158fed42280c724aeb30ef4d2b57b7aa262b7c54fec",
+          "members": 6772,
+          "bytes": 12752967,
+          "CRC": "PASS",
+          "payload_manifest": "PASS"
+        },
+        {
+          "path": "docs/evidence/table2-rq1-history-20261125.zip",
+          "sha256": "5ffce594291b2cbcc3bce0ff1ae1117ca1bc2cf87c135cc6bf709b7d9618da0d",
+          "members": 221,
+          "bytes": 4962185,
+          "CRC": "PASS",
+          "payload_manifest": "PASS"
+        },
+        {
+          "path": "docs/results/PERIOD_doubleFree_rerun_evidence-verified.zip",
+          "sha256": "c1c7fd0d76b055cc5cb4d149d3609d0304d58e83ba09b2e4938cb836eabd99ac",
+          "members": 43,
+          "bytes": 16471,
+          "CRC": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder3/run-01-depth3/raw-output.tar.gz",
+          "integrity": "PASS",
+          "members": 10
+        },
+        {
+          "path": "docs/results/table2-reorder3/run-02-depth3/raw-output.tar.gz",
+          "integrity": "PASS",
+          "members": 10
+        },
+        {
+          "path": "docs/results/table2-reorder3/run-03-depth3/raw-output.tar.gz",
+          "integrity": "PASS",
+          "members": 10
+        }
+      ],
+      "archived_binary_artifacts": [
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-permission-stage-20261124T151059Z-1zwxlb1z/pilot-20261124T151138Z-yu48cwra/native-evidence/table2-scheduler-pilot-20261124T151141Z.rkkK2o/A1-abi-corrected-parallel/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-permission-stage-20261124T151059Z-1zwxlb1z/pilot-20261124T151138Z-yu48cwra/native-evidence/table2-scheduler-pilot-20261124T151141Z.rkkK2o/B-adapted-parallel/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-permission-stage-20261124T151059Z-1zwxlb1z/pilot-20261124T151138Z-yu48cwra/native-evidence/table2-scheduler-pilot-20261124T151141Z.rkkK2o/C-adapted-serial/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rootful-resume-20261124T223147-rn8x19fu/original-products/binary",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rootful-resume-20261124T223147-rn8x19fu/original-products/runtime_object",
+          "bytes": 681744,
+          "sha256": "ade32aae2113a59e4ff3382d73b17b953fe3a2bd439a2d27310d9f4f645f2004",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rootful-resume-20261124T223147-rn8x19fu/post-binary",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rootful-resume-20261124T223147-rn8x19fu/post-runtime_object",
+          "bytes": 681744,
+          "sha256": "ade32aae2113a59e4ff3382d73b17b953fe3a2bd439a2d27310d9f4f645f2004",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T164926Z-ga9y2h3v/native-evidence/adaptation-01-parallel/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T164926Z-ga9y2h3v/native-evidence/adaptation-01-reference/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T164926Z-ga9y2h3v/native-evidence/adaptation-01-serial/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T165627Z-bn7rgkx3/native-evidence/adaptation-01-parallel/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T165627Z-bn7rgkx3/native-evidence/adaptation-01-reference/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T165627Z-bn7rgkx3/native-evidence/adaptation-01-serial/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T192351Z-bfqlkndd/native-evidence/adaptation-01-parallel/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T192351Z-bfqlkndd/native-evidence/adaptation-01-reference/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-adapt-20261124T192351Z-bfqlkndd/native-evidence/adaptation-01-serial/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T164833Z-9s6vsrmd/native-evidence/build-work/mempair.reorder_4_bad.npz",
+          "bytes": 3388,
+          "sha256": "e6c6355cee1fc48d46d7fdbe8fbd95ae36dfdcaf3b66a6d6aefc5649dbd896cc",
+          "kind": "intermediate"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T164833Z-9s6vsrmd/native-evidence/build-work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T164833Z-9s6vsrmd/native-evidence/build-work/reorder_4_bad.bc",
+          "bytes": 10664,
+          "sha256": "7fccc588aaf8b0b085f6453b0158eaea8a73122479eef5d830c2d322c54c5b49",
+          "kind": "intermediate"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T165430Z-vxarxss0/native-evidence/build-work/mempair.reorder_5_bad.npz",
+          "bytes": 3388,
+          "sha256": "e6c6355cee1fc48d46d7fdbe8fbd95ae36dfdcaf3b66a6d6aefc5649dbd896cc",
+          "kind": "intermediate"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T165430Z-vxarxss0/native-evidence/build-work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T165430Z-vxarxss0/native-evidence/build-work/reorder_5_bad.bc",
+          "bytes": 10644,
+          "sha256": "2f6edc2183e2564d9d22382dff84220457e40342debb2c7b25ea0ea871d39657",
+          "kind": "intermediate"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T191043Z-1owby3c7/native-evidence/build-work/mempair.reorder_10_bad.npz",
+          "bytes": 3388,
+          "sha256": "e6c6355cee1fc48d46d7fdbe8fbd95ae36dfdcaf3b66a6d6aefc5649dbd896cc",
+          "kind": "intermediate"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T191043Z-1owby3c7/native-evidence/build-work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-build-20261124T191043Z-1owby3c7/native-evidence/build-work/reorder_10_bad.bc",
+          "bytes": 10644,
+          "sha256": "9c8bfbe6633d247f0e936788e4845af617125e73e55d3e18e66fbf491e5501f7",
+          "kind": "intermediate"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T165114Z-rgf4h0aw/native-evidence/formal-01-parallel/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T165114Z-rgf4h0aw/native-evidence/formal-01-serial/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T165114Z-rgf4h0aw/native-evidence/formal-02-parallel/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T165114Z-rgf4h0aw/native-evidence/formal-02-serial/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T165114Z-rgf4h0aw/native-evidence/formal-03-parallel/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T165114Z-rgf4h0aw/native-evidence/formal-03-serial/work/reorder_4_bad",
+          "bytes": 419960,
+          "sha256": "cf4bffe188a91089ad3618cb7adc247af8a345c546e108e6db855e11a1887222",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T194424Z-hycbv3t6/native-evidence/formal-01-parallel/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T194424Z-hycbv3t6/native-evidence/formal-01-serial/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T194424Z-hycbv3t6/native-evidence/formal-02-parallel/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T194424Z-hycbv3t6/native-evidence/formal-02-serial/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T194424Z-hycbv3t6/native-evidence/formal-03-parallel/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-formal-20261124T194424Z-hycbv3t6/native-evidence/formal-03-serial/work/reorder_10_bad",
+          "bytes": 419968,
+          "sha256": "54f90b6791b9d6fd0d4d291e88d9b84ade781a6b390cce8a329ee219d281016b",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-reorder3-20261124T162519Z-2khil0on/native-evidence/formal-01-parallel/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-reorder3-20261124T162519Z-2khil0on/native-evidence/formal-01-serial/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-reorder3-20261124T162519Z-2khil0on/native-evidence/formal-02-parallel/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-reorder3-20261124T162519Z-2khil0on/native-evidence/formal-02-serial/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-reorder3-20261124T162519Z-2khil0on/native-evidence/formal-03-parallel/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/batch-reorder3-20261124T162519Z-2khil0on/native-evidence/formal-03-serial/work/reorder_3_bad",
+          "bytes": 419896,
+          "sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/recovered-formal5-20261124T180224Z-za3mmb51/native-evidence/formal-01-parallel/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/recovered-formal5-20261124T180224Z-za3mmb51/native-evidence/formal-01-serial/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/recovered-formal5-20261124T180224Z-za3mmb51/native-evidence/formal-02-parallel/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/recovered-formal5-20261124T180224Z-za3mmb51/native-evidence/formal-02-serial/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/recovered-formal5-20261124T180224Z-za3mmb51/native-evidence/formal-03-parallel/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        },
+        {
+          "archive": "docs/evidence/table2-rq1-history-20261125.zip",
+          "member": "repository/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf/recovered-formal5-20261124T180224Z-za3mmb51/native-evidence/formal-03-serial/work/reorder_5_bad",
+          "bytes": 419960,
+          "sha256": "a1a1a12fdb8354a65c3c0d00df18bbd1b5069e34896ab3b3861df06a3fe8b0e5",
+          "kind": "ELF"
+        }
+      ],
+      "restored_original_files": 6966,
+      "restoration_scope": "Archived evidence only; no second Git checkout or project copy",
+      "restored_integrity": [
+        {
+          "status": "PASS",
+          "manifests": 56,
+          "entries": 16527,
+          "path": "docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf"
+        },
+        {
+          "status": "PASS",
+          "manifests": 3,
+          "entries": 80,
+          "path": "docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a"
+        },
+        {
+          "status": "PASS",
+          "manifests": 1,
+          "entries": 58,
+          "path": "docs/frozen/table2-rq1-reorder3-pilot-20261124"
+        },
+        {
+          "status": "PASS",
+          "manifests": 2,
+          "entries": 19,
+          "path": "docs/frozen/table2-rq1-reorder3-formal-20261124"
+        },
+        {
+          "status": "PASS",
+          "manifests": 1,
+          "entries": 4,
+          "path": "docs/frozen/table2-rq1-twelve-formal-20261124"
+        }
+      ],
+      "checkout_manifests": [
+        {
+          "path": "docs/results/extension-cpu-affinity-mask0-7/SHA256SUMS",
+          "checked_on_disk": 45,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/extension-cpu-affinity-mask4-8/SHA256SUMS",
+          "checked_on_disk": 24,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/extension-cpu-affinity-merged/SHA256SUMS",
+          "checked_on_disk": 76,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/extension-cpu-affinity-reorder5-mask0-7/SHA256SUMS",
+          "checked_on_disk": 45,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/extension-cpu-affinity-reorder5/SHA256SUMS",
+          "checked_on_disk": 128,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/extension-cpu-affinity/SHA256SUMS",
+          "checked_on_disk": 48,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/extension-wsl-cores/SHA256SUMS",
+          "checked_on_disk": 330,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/readme-e2e-verification/SHA256SUMS",
+          "checked_on_disk": 27,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table1-cve/SHA256SUMS",
+          "checked_on_disk": 111,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder-schedules/SHA256SUMS",
+          "checked_on_disk": 291,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder3-crosshost-20261122/SHA256SUMS",
+          "checked_on_disk": 55,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder3/SHA256SUMS",
+          "checked_on_disk": 24,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder3/run-01-depth3/SHA256SUMS",
+          "checked_on_disk": 3,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder3/run-02-depth3/SHA256SUMS",
+          "checked_on_disk": 3,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-reorder3/run-03-depth3/SHA256SUMS",
+          "checked_on_disk": 3,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a/SHA256SUMS",
+          "checked_on_disk": 25,
+          "archived_entries": 39,
+          "status": "PASS_AFTER_RESTORATION"
+        },
+        {
+          "path": "docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a/charts/SHA256SUMS",
+          "checked_on_disk": 8,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/SHA256SUMS",
+          "checked_on_disk": 8,
+          "archived_entries": 0,
+          "status": "PASS"
+        },
+        {
+          "path": "docs/results/worker-syscall-evidence/SHA256SUMS",
+          "checked_on_disk": 9,
+          "archived_entries": 0,
+          "status": "PASS"
+        }
+      ],
+      "protected_original_files": 1285,
+      "vendor_manifest": "PASS",
+      "report_regeneration": {
+        "command": "<PYTHON_3_12_EXECUTABLE> -B <REPO_ROOT>/scripts/table2_rq1_report.py --session <AUDIT_WORKDIR>/restored-evidence/docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf --output <AUDIT_WORKDIR>/regenerated",
+        "exit_code": 0,
+        "output": "Report: <AUDIT_WORKDIR>/regenerated\nValid formal rounds: 24; invalid attempts: 0\n",
+        "rounds": 24,
+        "groups": 8,
+        "maximum_numeric_delta": 1.1102230246251565e-16
+      }
+    },
+    "script-safety": {
+      "command": "python3 -B /tmp/cs340-e2e-safety-check.py",
+      "exit_code": 0,
+      "scope": "Mock tools and archived stdout only; no Linux scheduling, build or target execution",
+      "checks": [
+        {
+          "case": "original-archived-counts",
+          "command": [
+            "bash",
+            "<REPO_ROOT>/scripts/verify_readme_rq1_e2e.sh"
+          ],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "output": "Evidence output: <TMPDIR>/cs340-e2e-mock-ov6j6jcw/original-archived-counts\n===== Clean-Container Environment =====\nutc_started        : 2026-12-02T14:29:05Z\nuname              : Darwin <LOCAL_HOST> arm64 (mock host; build details omitted)\narch               : arm64\nnproc              : 8\ndefault_affinity   : 0-7\ndeadline_probe_rc  : 0\nperiod_root        : <TMPDIR>/cs340-e2e-mock-ov6j6jcw/PERIOD\nperiod_git_head    : b6f72a7b06d01ffa7114b640312873ec2578a5ea\nclang_version      : synthetic compiler (mock only)\npython3_version    : Python 3.6.9 (synthetic mock)\n===== Generating Permission Proof =====\n===== Building reorder_3_bad from clean source =====\n  built reorder_3_bad (sha256=afaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd)\n  [reorder_3_bad parallel] rc=0 first=6 scheds=27 errs=6 to=0 wall=0.038s\n  [reorder_3_bad serial] rc=0 first=10 scheds=30 errs=10 to=0 wall=0.038s\n===== Summary =====\nprogram\tscheduler\trc\tschedules\terror_interleavings\ttimeouts\tfirst_error\twall_s\tbinary_sha256\nreorder_3_bad\tparallel\t0\t27\t6\t0\t6\t0.038\tafaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd\nreorder_3_bad\tserial\t0\t30\t10\t0\t10\t0.038\tafaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd\n"
+        },
+        {
+          "case": "driver-failure",
+          "command": [
+            "bash",
+            "<REPO_ROOT>/scripts/verify_readme_rq1_e2e.sh"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "output": "Evidence output: <TMPDIR>/cs340-e2e-mock-ov6j6jcw/driver-failure\n===== Clean-Container Environment =====\nutc_started        : 2026-12-02T14:29:07Z\nuname              : Darwin <LOCAL_HOST> arm64 (mock host; build details omitted)\narch               : arm64\nnproc              : 8\ndefault_affinity   : 0-7\ndeadline_probe_rc  : 0\nperiod_root        : <TMPDIR>/cs340-e2e-mock-ov6j6jcw/PERIOD\nperiod_git_head    : b6f72a7b06d01ffa7114b640312873ec2578a5ea\nclang_version      : synthetic compiler (mock only)\npython3_version    : Python 3.6.9 (synthetic mock)\n===== Generating Permission Proof =====\n===== Building reorder_3_bad from clean source =====\n  built reorder_3_bad (sha256=afaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd)\n  [reorder_3_bad parallel] rc=7 first=6 scheds=27 errs=6 to=0 wall=0.036s\n  [reorder_3_bad serial] rc=7 first=10 scheds=30 errs=10 to=0 wall=0.041s\n===== Summary =====\nprogram\tscheduler\trc\tschedules\terror_interleavings\ttimeouts\tfirst_error\twall_s\tbinary_sha256\nreorder_3_bad\tparallel\t7\t27\t6\t0\t6\t0.036\tafaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd\nreorder_3_bad\tserial\t7\t30\t10\t0\t10\t0.041\tafaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd\n"
+        },
+        {
+          "case": "bad-count",
+          "command": [
+            "bash",
+            "<REPO_ROOT>/scripts/verify_readme_rq1_e2e.sh"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "output": "Evidence output: <TMPDIR>/cs340-e2e-mock-ov6j6jcw/bad-count\n===== Clean-Container Environment =====\nutc_started        : 2026-12-02T14:29:07Z\nuname              : Darwin <LOCAL_HOST> arm64 (mock host; build details omitted)\narch               : arm64\nnproc              : 8\ndefault_affinity   : 0-7\ndeadline_probe_rc  : 0\nperiod_root        : <TMPDIR>/cs340-e2e-mock-ov6j6jcw/PERIOD\nperiod_git_head    : b6f72a7b06d01ffa7114b640312873ec2578a5ea\nclang_version      : synthetic compiler (mock only)\npython3_version    : Python 3.6.9 (synthetic mock)\n===== Generating Permission Proof =====\n===== Building reorder_3_bad from clean source =====\n  built reorder_3_bad (sha256=afaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd)\n  [reorder_3_bad parallel] rc=0 first=6 scheds=27 errs=0 to=0 wall=0.038s\nVerification failed for parallel: expected schedules/errors/timeouts/first=27/6/0/6\n  [reorder_3_bad serial] rc=0 first=10 scheds=30 errs=10 to=0 wall=0.037s\n===== Summary =====\nprogram\tscheduler\trc\tschedules\terror_interleavings\ttimeouts\tfirst_error\twall_s\tbinary_sha256\nreorder_3_bad\tparallel\t0\t27\t0\t0\t6\t0.038\tafaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd\nreorder_3_bad\tserial\t0\t30\t10\t0\t10\t0.037\tafaf47434dbd9edb0725691e21a6a14770cecbcef2c8a08d6a7c914243790cbd\n"
+        },
+        {
+          "case": "existing-output",
+          "command": [
+            "bash",
+            "<REPO_ROOT>/scripts/verify_readme_rq1_e2e.sh"
+          ],
+          "exit_code": 2,
+          "expected_exit_code": 2,
+          "output": "mkdir: <TMPDIR>/cs340-e2e-mock-ov6j6jcw/existing-output: File exists\nRefusing to reuse OUT_DIR: <TMPDIR>/cs340-e2e-mock-ov6j6jcw/existing-output\n"
+        },
+        {
+          "case": "relative-output",
+          "command": [
+            "bash",
+            "<REPO_ROOT>/scripts/verify_readme_rq1_e2e.sh"
+          ],
+          "exit_code": 2,
+          "expected_exit_code": 2,
+          "output": "OUT_DIR must be an absolute, new path\n"
+        }
+      ]
+    },
+    "git-path-security": {
+      "commands": [
+        {
+          "command": "git diff --check",
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "command": "git diff --stat",
+          "exit_code": 0,
+          "output": " .gitattributes                                     |   4 +-\n README.md                                          | 364 +++++++++++----------\n docs/official-code-analysis.md                     |   2 +-\n docs/reproduction-plan.md                          |  48 ---\n docs/table2-rq1-finalization-20261125/GIT_SYNC.md  |  36 --\n docs/table2-rq1-finalization-20261125/README.md    |   2 +-\n .../REPRODUCTION_COMMANDS.md                       |  29 ++\n docs/table2-rq1-finalization-20261125/SHA256SUMS   |   9 +-\n .../table2-rq1-finalization-20261125/SUBMISSION.md | 225 +++++++++----\n .../staging-paths.txt                              |  13 -\n .../submission-files.csv                           | 122 -------\n docs/week1-results.md                              |  82 -----\n docs/week2-doublefree.md                           |   6 +-\n docs/week2-reproducibility.md                      | 242 --------------\n docs/week3-independent-reproduction.md             |   2 +-\n scripts/verify_readme_rq1_e2e.sh                   |  44 ++-\n 16 files changed, 425 insertions(+), 805 deletions(-)\n",
+          "scope": "Tracked diff; move destinations and audit are untracked until user stages them"
+        },
+        {
+          "command": "git status --short --branch",
+          "argv": [
+            "git",
+            "status",
+            "--short",
+            "--branch"
+          ],
+          "exit_code": 0,
+          "output": "## main...origin/main\n M .gitattributes\n M README.md\n M docs/official-code-analysis.md\n D docs/reproduction-plan.md\n D docs/table2-rq1-finalization-20261125/GIT_SYNC.md\n M docs/table2-rq1-finalization-20261125/README.md\n M docs/table2-rq1-finalization-20261125/REPRODUCTION_COMMANDS.md\n M docs/table2-rq1-finalization-20261125/SHA256SUMS\n M docs/table2-rq1-finalization-20261125/SUBMISSION.md\n D docs/table2-rq1-finalization-20261125/staging-paths.txt\n D docs/table2-rq1-finalization-20261125/submission-files.csv\n D docs/week1-results.md\n M docs/week2-doublefree.md\n D docs/week2-reproducibility.md\n M docs/week3-independent-reproduction.md\n M scripts/verify_readme_rq1_e2e.sh\n?? docs/history/\n?? docs/repository-audit.json\n"
+        },
+        {
+          "command": "git check-ignore -v -- expected generated files",
+          "argv": [
+            "git",
+            "check-ignore",
+            "-v",
+            "results/new-check/summary.tsv",
+            "build/a.o",
+            "test.qcow2",
+            ".env",
+            "private.pem",
+            ".DS_Store",
+            "generated.npy"
+          ],
+          "exit_code": 0,
+          "output": ".gitignore:28:/results/\tresults/new-check/summary.tsv\n.gitignore:42:build/\tbuild/a.o\n.gitignore:37:*.qcow2\ttest.qcow2\n.gitignore:10:.env\t.env\n.gitignore:18:*.pem\tprivate.pem\n.gitignore:2:.DS_Store\t.DS_Store\n.gitignore:65:*.npy\tgenerated.npy\n"
+        },
+        {
+          "command": "git check-attr text -- protected evidence",
+          "argv": [
+            "git",
+            "check-attr",
+            "text",
+            "--",
+            "docs/results/readme-e2e-verification/environment.txt",
+            "docs/results/extension-wsl-cores/SHA256SUMS",
+            "scripts/verify_readme_rq1_e2e.sh"
+          ],
+          "exit_code": 0,
+          "output": "docs/results/readme-e2e-verification/environment.txt: text: unset\ndocs/results/extension-wsl-cores/SHA256SUMS: text: unset\nscripts/verify_readme_rq1_e2e.sh: text: set\n"
+        }
+      ],
+      "document_manifest": {
+        "entries": 11,
+        "status": "PASS"
+      },
+      "script_repository_paths": [
+        "scripts/run_scheduler_comparison.py",
+        "scripts/table2_scheduler_permissions.py",
+        "scripts/table2_scheduler_preflight.py",
+        "scripts/verify_readme_rq1_e2e.sh"
+      ],
+      "git_reachable_blobs_over_50MB": [],
+      "git_largest_reachable_blob_bytes": 12752967,
+      "archive_credential_pattern_hits": [],
+      "archive_members_scanned": 7036,
+      "archive_largest_member_bytes": 7733738,
+      "exit_code": 0
+    },
+    "frozen-pilot": {
+      "command": "verify_frozen_pilot(restored_evidence_with_read_only_source_symlink)",
+      "exit_code": 0,
+      "result": {
+        "schema": "cs340-period-rq1-pilot-cache-v1",
+        "status": "PASS",
+        "pilot": "docs/results/table2-permission-stage-20261124T151059Z-1zwxlb1z/pilot-20261124T151138Z-yu48cwra",
+        "source_commit": "b6f72a7b06d01ffa7114b640312873ec2578a5ea",
+        "artifacts": {
+          "binary": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "config": "0ed49729a85b862b9a918c62f3826f3c56b89ec825ae3fe35a28f21f253d7d4d",
+          "runtime_object": "ade32aae2113a59e4ff3382d73b17b953fe3a2bd439a2d27310d9f4f645f2004",
+          "runtime_source": "6e5001f8a79851f24f3074b4a6d84cf2550b52b947946f8a330f8877e44e4f61"
+        },
+        "runtime_profile": {
+          "schema": "cs340-period-rq1-runtime-profile-v1",
+          "benchmark": "reorder_3_bad",
+          "threads": 3,
+          "matrix_width": 2,
+          "kps": [
+            2,
+            2,
+            1
+          ],
+          "binary_sha256": "ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9",
+          "config_sha256": "0ed49729a85b862b9a918c62f3826f3c56b89ec825ae3fe35a28f21f253d7d4d"
+        },
+        "core_hashes": {
+          "run_scheduler_comparison.py": "e0e5b567adec3dc43ec57b1cf80f9f3149eb4cfe3a1f2bb148d357feac7fc60d",
+          "run_abi_parallel_reference.py": "965715fa2007de0e1969a487ccccc2c55da338d70c6d07c3cef910e74ace7fb6",
+          "period_shared_memory.py": "8b8cf0f6928cc433c0dc96bb8c75bad87f508465d678f6534dc3422197a52cb2",
+          "table2_scheduler_permissions.py": "a71635cfe466a80d4f4297a71e23d06b272a9601eb248374e814a8a04edbbd4c",
+          "trace_period_driver.py": "fd261add80e21964bf6dabb1ee7bce1173ff8f4d3be0b104a536b59ead276819",
+          "table2_scheduler_affinity.py": "2503d106056b84f7362cc73d8fb79101c74dfbf8a4b9af30c0b4b73b770b7f5a"
+        }
+      }
+    },
+    "links-files": {
+      "command": "python3 -B /tmp/cs340-check-links-and-files.py",
+      "exit_code": 0,
+      "markdown_files": 33,
+      "local_links": 272,
+      "anchor_links": 21,
+      "issues": [],
+      "files": 1392,
+      "counts": {
+        "docs": 1295,
+        ".gitattributes": 1,
+        ".gitignore": 1,
+        "README.md": 1,
+        "config": 1,
+        "orchestration": 18,
+        "patches": 2,
+        "scripts": 51,
+        "tests": 22
+      },
+      "over_50MB": [],
+      "large_traces_over_5MB": [],
+      "loose_build_products": [],
+      "credential_pattern_hits": [],
+      "credential_scope": "Working-tree files; specific private-key/GitHub/AWS/OpenAI token signatures; not a general absence guarantee",
+      "duplicate_groups": [
+        {
+          "sha256": "5685e140d2ecb9c5a9290f39b9f8be39b8c1f607ad1208c04ec3bafe20c78312",
+          "bytes": 5609,
+          "paths": [
+            "config/table2-rq1-protocol.json",
+            "docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a/input-protocol.json"
+          ]
+        },
+        {
+          "sha256": "b722246c9436939337759016ca0ade35697126ab710ec3c557a1fe65450f1b13",
+          "bytes": 165,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/binary-identity.txt",
+            "docs/results/extension-cpu-affinity-mask4-8/binary-identity.txt",
+            "docs/results/extension-cpu-affinity/binary-identity.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/binary-identity.txt"
+          ]
+        },
+        {
+          "sha256": "bdd693973a4606d30b2165c01df3c4f30f958bb9598f0d0156af177313316321",
+          "bytes": 192,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-1/command.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-2/command.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-3/command.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-4/command.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "bytes": 2,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-3/exit-code.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-4/exit-code.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-5/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-3/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-4/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-5/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-3/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-4/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-5/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-3/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-4/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-5/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-3/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-4/exit-code.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-5/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-4/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-5/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-4/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-5/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-4/exit-code.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-5/exit-code.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-3/exit-code.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-2/exit-code.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-1/exit-code.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-2/exit-code.txt",
+            "docs/results/readme-e2e-verification/reorder_3_bad/parallel/exit-code.txt",
+            "docs/results/readme-e2e-verification/reorder_3_bad/serial/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R1/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R10/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R2/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R3/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R4/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R5/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R6/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R7/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R8/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R9/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R1/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R10/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R2/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R3/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R4/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R5/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R6/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R7/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R8/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R9/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R1/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R10/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R2/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R3/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R4/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R5/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R6/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R7/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R8/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R9/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R1/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R10/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R2/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R3/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R4/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R5/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R6/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R7/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R8/exit-code.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R9/exit-code.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/exit-code.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/exit-code.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/exit-code.txt",
+            "docs/results/table2-reorder3/build-exit-code.txt",
+            "docs/results/table2-reorder3/run-01-depth3/exit-code.txt",
+            "docs/results/table2-reorder3/run-02-depth3/exit-code.txt",
+            "docs/results/table2-reorder3/run-03-depth3/exit-code.txt"
+          ]
+        },
+        {
+          "sha256": "cb37dd0cd04a1f11ad3002615edd5f53773334b3761ffe299f8f261703d5e52f",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-4/stderr.log",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-5/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_orig_full_0-7_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_orig_full_0-7_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_orig_full_0-7_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_orig_full_0-7_r4/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_orig_full_0-7_r5/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_patched_full_0-7_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_patched_full_0-7_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_patched_full_0-7_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_patched_full_0-7_r4/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/ab_patched_full_0-7_r5/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_full_0-7_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_full_0-7_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_full_0-7_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_full_0-7_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_full_0-7_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_full_0-7_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-4/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-5/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-4/stderr.log",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-5/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-4/stderr.log",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-5/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-4/stderr.log",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-5/stderr.log",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-3/stderr.log",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-2/stderr.log",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-1/stderr.log",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-2/stderr.log",
+            "docs/results/readme-e2e-verification/permission-process_control.stderr.log",
+            "docs/results/readme-e2e-verification/permission-sched_deadline.stderr.log",
+            "docs/results/readme-e2e-verification/reorder_3_bad/parallel/stderr.log",
+            "docs/results/readme-e2e-verification/reorder_3_bad/serial/stderr.log",
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/stderr.log",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/stderr.log",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/stderr.log"
+          ]
+        },
+        {
+          "sha256": "72bbfae401730e6a1a87dee60afbb1dbb0fa2d2de57e4abfc9cbf55c3e0bb293",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-3/finished-at.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "b6f856b572d57cc9af5d3061c6a8b5ef83437c07bcc144f1a9aee3f389c235ae",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-4/finished-at.txt",
+            "docs/results/extension-cpu-affinity-mask0-7/cpus-8_mask-0-7/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "088bf0e8533fadacb8581ad3b0075bd636eed832ba53fa26072a8b7a88236b3c",
+          "bytes": 192,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-1/command.txt",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-2/command.txt",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-3/command.txt"
+          ]
+        },
+        {
+          "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+          "bytes": 4,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-1/exit-code.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-2/exit-code.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-3/exit-code.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-4/exit-code.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-5/exit-code.txt"
+          ]
+        },
+        {
+          "sha256": "bec11485fee45bef7f1a049207a0e65a9da0e0458862bf63e540f1354e075410",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "50ec4c66195a2fb569c783a558b2c24d4d49385e237ef8037b16b3c787a159d3",
+          "bytes": 46,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0-3_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0-3_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0-3_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0-1_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0-1_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0-1_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_subset_0-3_r1/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_subset_0-3_r2/stderr.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_subset_0-3_r3/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-4/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-5/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-4/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-5/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-4/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-5/stderr.log",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-6_mask-0-5/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-1/stderr.log",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-2/stderr.log",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-3/stderr.log",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-4/stderr.log",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-5/stderr.log",
+            "docs/results/extension-cpu-affinity/cpus-2_mask-0-1/round-1/stderr.log"
+          ]
+        },
+        {
+          "sha256": "22a1e9dca927fa7f4fa9936501aabe7a5915cbcff5186513eb91621c7c779c22",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-2/finished-at.txt",
+            "docs/results/extension-cpu-affinity-mask4-8/cpus-4_mask-0-3/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "9f8cbda52e08c8d40fb8fda03bf4c85bdb82ac87cf7af36394d054fbae10226b",
+          "bytes": 293,
+          "paths": [
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0-3_r1/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0-3_r2/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0-3_r3/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0_r1/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0_r2/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r10_subset_0_r3/stdout.log"
+          ]
+        },
+        {
+          "sha256": "340a15a9ac232deae93365ed038a23b8461bcdb2d790c59cb41d6f80d3086004",
+          "bytes": 292,
+          "paths": [
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0-1_r1/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0-1_r2/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0-1_r3/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0_r1/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0_r2/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_r5_subset_0_r3/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_subset_0-3_r1/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_subset_0-3_r2/stdout.log",
+            "docs/results/extension-cpu-affinity-merged/patch-verification/patched_subset_0-3_r3/stdout.log"
+          ]
+        },
+        {
+          "sha256": "3d307a5137ffa04701415211d0979811764ba8e0065065b876a1d722ecc6f1e8",
+          "bytes": 163,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/binary-identity.txt",
+            "docs/results/extension-cpu-affinity-reorder5/binary-identity.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/binary-identity.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/binary-identity.txt"
+          ]
+        },
+        {
+          "sha256": "0a9d2a1da869472bc09cd1b201459c9059b6410a41c2de4ba4447a3d081f7427",
+          "bytes": 191,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-1/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-2/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-3/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-4/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "f7a9a027ed2b73db5d2964d9276ed4c0f4e811e781b79e7a571beb750400d089",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "2622759c3011a3642b5626abf00a750fa690081e2175e69ca162ae6e5f2af876",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-2/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "3edb6f6c14e8e656ac478e6642e9139d3481e2d3326aba77dc84a1b7f199d912",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-3/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "0295694839a156d34b1be8d1d774a710ea832d966d1690030442c766e5a79aec",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-4/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5-mask0-7/cpus-8_mask-0-7/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "a8cdd2a48843f2f60a7d449a93bfe646cd755afa2e3136323a9962baf0ce3387",
+          "bytes": 187,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-1/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-2/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-3/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-4/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "f114c793375855813dd9bb4e11ef45498b1f80be7527ccd67c670feae2bbe8f0",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "676ee4e48099e970e015aff6dca5e708a3d48dd57909ab2f7b39cfb7b93b22dc",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-2/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "cf959cfadfe913a65a47211dd6b2a7f9c8e537b9a552de7c6ff4489ee24362fc",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-3/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "76aee83c07653eaf501ddc36acfe1d904155a7905bd4f4528499954a3663f2d3",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-4/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "427ee2b5dd5205e6b373e9ba5f8c22b66a2087be0fe9c415d0df7ece181310dc",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-1_mask-0/round-5/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-1/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "9c2db4ad17c6bec15a685e0105f1995602f6476efe9aee5107a4c136a34104fd",
+          "bytes": 191,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-1/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-2/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-3/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-4/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "8552e15376066309130db086c67ddf0e12955050cea6c44f51ebe7da842c8e00",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "098b3b2e0a44d5f641d6bcee7263b5b81ac5822cd464d263cea9a454da57e1aa",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-2/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "c62bf5b4527f712005b5797b8303445668073f86883819de2e7bd13210f65448",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-3/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "5cc7a7e4efe52c479dd0cd31a498328038e0745decda8d7e77b6655ba8acf3d4",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-4/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "16ca80ff72a55c98120c6d23867e15eec882bd9ae39e9cfcff6cf99e4cdd1e09",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-2_mask-0-1/round-5/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-1/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "62bac26d0a0ef1ed2418234969317307f9c96d2bca6d7c4863710467475c459f",
+          "bytes": 191,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-1/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-2/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-3/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-4/command.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "a378c51cc526a85f2a7c6f50aa8b4075fcc2560c662a01196296e408040030c1",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "96f8d00c656c2b81df66963e2b07f0b8f250b1f43c77ff674cdf9980a69c0da7",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-2/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "b1438e8b3349e89f2d30e830eb54b3a7b872fae2fefb2a9952623454a656b841",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-3/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "669fdb9388c6a460cc206f555421b2f3dca3c4325b5b7f8cd107a3c678fcdf78",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-4/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "95b6f42e6fc4ed613d8abd8d20b0ad89481410b67d1b31f0086a9a29d6dc9c00",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity-reorder5/cpus-4_mask-0-3/round-5/finished-at.txt",
+            "docs/results/extension-cpu-affinity-reorder5/cpus-6_mask-0-5/round-1/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "9b9fe2b20fe124f2fa2a11f713013fecd486ec19f2b6d35dc723a46838b0743f",
+          "bytes": 188,
+          "paths": [
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-1/command.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-2/command.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-3/command.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-4/command.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "2d3f58d7e200318d8ada412d07040058f23e8435ab653dc23bdad57527d9d0d2",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-1/finished-at.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "4b1326ca170cfe36700ee738709ac5464b4d7dc361abaa7671082fbab3212083",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-2/finished-at.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "269e5d70b88a07d8c04398c8175c304353dc7ce0d5d97d3a7c99c2e085111cc6",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-3/finished-at.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "0ea1ce0cb4e4856648433edb26b39dc99926389badf24cc2953e2451bdc8d8de",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-4/finished-at.txt",
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "83f720ce649c4e02f19a98dee2018839c8f03f8ec08cbda033a2b4dbd2306468",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-cpu-affinity/cpus-1_mask-0/round-5/finished-at.txt",
+            "docs/results/extension-cpu-affinity/cpus-2_mask-0-1/round-1/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "c4704fb97f8b555eff9c152fcb3941afa6c50a4b0cef00928dc2a1f5659ae665",
+          "bytes": 185,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-3/command.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-2/command.txt"
+          ]
+        },
+        {
+          "sha256": "ba13d50bbc7058d07524818dce1b57054d86205beb60a38a86bf300ea41d8a5b",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "771e794be3715279e6c4ef3416781b2f5e28f402960f9ff02cf55be4b3249f74",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_10_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "80abad456422faaa46fd3844119f8551863428a01a9c5e6418c27a9e9bb24b33",
+          "bytes": 184,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-3/command.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-4/command.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-5/command.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-3/command.txt"
+          ]
+        },
+        {
+          "sha256": "4ebe6ccb02acb1acedd308457e0db4e8ac712148a50cf8c142ca9f791d7428bf",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "886d8b3a3c3112faff694ef36776dbffaa4f6c64755c1c54d58f7cdcb5b3152d",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "af35138e7646e0cee4e2fc03752c33ff04d258f61e56e926ab019449ccf093bd",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-3/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "06684f8be6445586d1e447ac3d4a44609455b4228d1c6f2e7df8f0e8745ea290",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-4/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-2/reorder_5_bad/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "942a16e15501a4bc22f0c15e8fe0c337d0d011e0e33514dd4d9e13c1583c1334",
+          "bytes": 185,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-3/command.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-2/command.txt"
+          ]
+        },
+        {
+          "sha256": "f4190345cc882a6f59c1d7470a1c001f7f490f3d5cb0a3eb20610f9514216e55",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "0838010815c3d8248f3fd5c56f976548cbe464563e15015527a9fe8e8d530c7d",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_10_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "c7d71d22bcb19ee4f3d4f89420ae2795f3856a28d0ba6195b24afb43eff0b2a2",
+          "bytes": 184,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-3/command.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-4/command.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-5/command.txt"
+          ]
+        },
+        {
+          "sha256": "bb1c709bb56169f8c7aab802087cf43017be943145d307b3a5e4c187805cef00",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "7fa6c5632d88fc4faab257d429244b1482cd1b0a74c56bd71168ee8f584f2312",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "6a61596a1cd8f7ac3c326fc0ac364bc57b9bb1a0940a97417f8150857008fbd3",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-3/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "0a672b946206a4167e4c2dd8186be3b877a7082544848236dc4b1086f478f8fa",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-4/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-4/reorder_5_bad/round-5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "999f19fa6713e62f85b57f26d494d5973bf6f07b8bee511539bf00c5c45c7d93",
+          "bytes": 185,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-3/command.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-2/command.txt"
+          ]
+        },
+        {
+          "sha256": "c966fc02351658a9e87bc597729e98f47f94575e48c87c7f925f2783f7bb7f84",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "4e9c5c8392299f48a4938265596aab0872631ab4edfd4537318897fbc32ce5ac",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_10_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "4a2e6157bb6bbb83568b7bce199a35a4362d616d93b1eba65fba0b9754cca936",
+          "bytes": 184,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-3/command.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-4/command.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-5/command.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-1/command.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-2/command.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-3/command.txt"
+          ]
+        },
+        {
+          "sha256": "dede2dc07b462376cd438244241ded13003dc6422fc1b2414ca20ea8d5b5bdb6",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "b19d2b59ff404f15da7ec518e91d743ed87c896bf477e44ab91aa5b971135d7c",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "628d55a87f52f254d69b59305ef6238d2a1d776c095d40042a5f54131496b72e",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-3/finished-at.txt",
+            "docs/results/extension-wsl-cores/cores-8/reorder_5_bad/round-4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "c51f19cf7d6f52dc6cfe5ec9c2f22b3455134c5bc9ce523707a7cab273eb2b36",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "f0d840441c5ace2892d3980b4223418d87bcd24e2093d37d120ef5c3463df09e",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-2/finished-at.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-2/reorder_5_bad/round-3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "6029855b559c6fb194212a5c2684f09628a6afd6147439c890c894ba3cc2b658",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/order-check/cores-8/reorder_5_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "60fa81479c9832728697f9da07835d2232a6124ac5b3d597f37f902fd0bc2d19",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-2/reorder_10_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "79b3604aabcba8a57b2c9a827c2364faa614e90151cbb971bebbd851fb92b380",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-4/reorder_10_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "182f5edc6ae99da3a76a322c5dbc9f1d825cbb9d54958d27c658f054d9a09315",
+          "bytes": 21,
+          "paths": [
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-1/finished-at.txt",
+            "docs/results/extension-wsl-cores/r10-supplement/cores-8/reorder_10_bad/round-2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "d9acfc51014562b2f0d135d5cb7d5f8b903a261f61a323d4f5e8857c36079217",
+          "bytes": 5325,
+          "paths": [
+            "docs/results/table1-cve/stats_cve.py",
+            "scripts/cve_stats.py"
+          ]
+        },
+        {
+          "sha256": "8b64a4ed0ebb03981a564e117658ac13a71e4bab8b3b0c7fb72e049a2f8e527b",
+          "bytes": 152,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R1/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R10/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R2/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R3/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R4/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R5/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R6/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R7/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R8/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R9/command.txt"
+          ]
+        },
+        {
+          "sha256": "c32916c39f0094056ed4651236105e7365633654b6ab58682fd15e66664a1b5f",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R1/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R1/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "ce0be31f12467c68d82e61970864a01d0f1468d4981d03f0974ac55635987d2b",
+          "bytes": 175,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R10/error-schedules/000063_0001365_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R2/error-schedules/000063_0001365_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R4/error-schedules/000063_0001365_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R5/error-schedules/000063_0001365_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R6/error-schedules/000063_0001365_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R8/error-schedules/000063_0001365_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_10/round-R9/error-schedules/000063_0001365_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "26ed7fb2af3587dbede33109a5f7f79179fbf37a6e7f2e4c92cbf88af375aaeb",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R10/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R10/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "61c4c10a9ad3d4bf637b8b6560a3795546ccef53a97d9005c65c6e6c61f23f4e",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R2/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "bfbeadbe662f7c25e0bf8469ee4db942f0f3b51ca46257ca90aa5ec25004ac45",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R2/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R2/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "e35027a2d735f44a5b31ccae4d00508703a9de75fd221f88b9fcea070d3bdcc1",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R3/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "d714b9e43119b434e531d65b38239772fe06e877cded3005190a4cbff699fee6",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R3/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R3/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "d3a29aaf5df4d379a170e47b37ba44815a5ce774192c5882d8190936aa6ee5f8",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R4/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "43b62dcffde03c42b330b380af3080d77de5cedc711b083ea6a660fa2440357e",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R4/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R4/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "2278d3775c855c1e18e2979072cede92a49b91bbc9838262000d50cce90c0c73",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R5/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R6/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "a8ea169a3b1669859960d00bff8131cb0aa38363b41b7b970da1438535f6b207",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R5/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R5/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "80a204e3bc38043f4cdf8a6b220d38d05d662b5e04a09b6cbf09a1ac993dbff1",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R6/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R6/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "6d0b13dd6db696493f0beeece1df05a04359b64896140292bb458161180da075",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R7/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R8/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "f939320ccddb188ea0f6fa9483beecd4e7497f86b439d78b6bbc9248218c4e44",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R7/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R7/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "bec1406555254766ee46edffe10392289560f649b2fd973a5f91541342fc16e1",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R8/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R8/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "0769adde6a9bef55052aa83afbb6d3749c970321ca9c33dd8a13c20153bb2028",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_10/round-R9/started-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R9/finished-at.txt"
+          ]
+        },
+        {
+          "sha256": "082d6af7b7c4c95ab1eb8bfab97c6869ccf2881bcb2c384b861760d10b24be18",
+          "bytes": 151,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R1/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R10/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R2/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R3/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R4/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R5/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R6/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R7/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R8/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R9/command.txt"
+          ]
+        },
+        {
+          "sha256": "9eefb78ea7e83e54be390eaafe4b4666500ced298b529cbc8a16031e3d875ced",
+          "bytes": 118,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R1/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R10/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R2/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R3/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R4/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R5/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R6/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R7/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R8/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R9/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/error-schedules/000006_0000025_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/error-schedules/000006_0000025_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "9855cbc561da88efb356ece9910bf13ef93f89d0cdf13c1f8f447fd56743b403",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R1/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R1/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "504980058890d05080bfd8520cda2f26442f06f286d18065f082d55b4d1b9715",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R10/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R10/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "c1f7a0dd4106757189ef53a6c10c1304ddd43a5e0e123e8e515bfb84e221c3b7",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R2/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "2b1037f7ff026cbcb9509cd9d1f374531786762b081436220f8a4e4385bf2f4b",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R3/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "29935b8a9bfb4e4c7d29e17a03326b5293c7d647d9ede03907fc9bbbb75637c9",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R4/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "81c60c2daeecc1a7fc1a83b9c4e8d1d7f4daca4495813716143b0b692022323e",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R6/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R6/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "0a906a76ec676c13dc7fbdc5b3bb0a64e08a2745d6425c7daa2a4f2db651e095",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R7/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R7/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "3b0e8aecf85ddc3c72c4138a1a98d654a007af1296c891751d67d29defd88f44",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R8/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R8/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "e8d83731ddaec98e29ec454c86026bfaa61cc27953a817d40687986becfe4267",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_3/round-R9/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_3/round-R9/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "d7ce05fb023f95b57c52e7e2d399998d09b88498da09f3ff30450702a114a19b",
+          "bytes": 151,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R1/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R10/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R2/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R3/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R4/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R5/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R6/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R7/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R8/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R9/command.txt"
+          ]
+        },
+        {
+          "sha256": "f9b6fecc2e14bfa64615ddc7a1f5bb73054356b0d46b23df4fd8fff71467f9f5",
+          "bytes": 126,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R1/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R10/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R2/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R3/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R4/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R5/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R6/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R7/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R8/error-schedules/000001_0000009_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_4/round-R9/error-schedules/000001_0000009_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "36f15c290ff195a96d94e8386f2106a533c570d90f4735ca2862f6e7c7f112dd",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R1/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R1/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "a70089c7c843333b49e05750a35d14832ce0214de87cf419ff8fd9ac853be4e4",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R10/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R10/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "ef2bed523bada74fb18dec1bfba7c4003a8293ae6eeec15892597e3e7fedec8f",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R2/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R2/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "36a6e2d1eb0eb822329386721af402105b240eb833027f8d1b842afc59418145",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R3/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "3e0a5e28dec4dae1925aba1e83d9c5dd350b28ad1fc7fad366aa4320c39c89c0",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R4/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R4/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "3ad41ec335d281e0ed73ef715d1b1376cc714fec407ee778ffbeae91619bda4c",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R5/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R5/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "e683f84dbeeb91d602ab9a1627d9aba3d841af2c596db665c9a2a430f82aedc4",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R6/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R6/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "9b26eb013c1d652fb37121940eed8c43f72e959aee6fd17a70cfb458a286ac31",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R7/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R7/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "d150e84db23db035e5e87c996bedad65a781e784c551ed3ad67ac5afde5f17e5",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R8/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R8/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "a98410c6fc70084c342d9448d6329b8c14779cca1794754307b92a6b1e7ded60",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_4/round-R9/finished-at.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R9/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "1e885c13a6285248703ab45139098bc811e5b324d29dc7dadd0b3aed2563f751",
+          "bytes": 151,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_5/round-R1/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R10/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R2/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R3/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R4/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R5/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R6/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R7/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R8/command.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R9/command.txt"
+          ]
+        },
+        {
+          "sha256": "684af8a520228ebf19ae7454c52bc78f86da149bc557225bf7b24764fbaad556",
+          "bytes": 134,
+          "paths": [
+            "docs/results/table2-reorder-schedules/reorder_5/round-R1/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R10/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R2/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R3/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R4/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R5/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R6/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R7/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R8/error-schedules/000011_0000118_assertion-failed.txt",
+            "docs/results/table2-reorder-schedules/reorder_5/round-R9/error-schedules/000011_0000118_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "0c12506ead5539e8aa1ec582e5f24ff3e8057a4871958833150466ff2fd67953",
+          "bytes": 253,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/build-records/build-artifacts.sha256",
+            "docs/results/table2-reorder3/build-artifacts.sha256"
+          ]
+        },
+        {
+          "sha256": "e95f9a9c008946f8527fd03887665243f06273c0d712613e4c7c2737c29a48ef",
+          "bytes": 127,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/command.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/command.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/command.txt"
+          ]
+        },
+        {
+          "sha256": "87a2c85ca97468afb0391194f272e2c622721e9026a35ecdde5449c53e1e9725",
+          "bytes": 2955,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/console.log",
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/stdout.log"
+          ]
+        },
+        {
+          "sha256": "0f504eceb567481f523a8cf6b556ff05404f69ce4e5671bd088d33ca6caa78f3",
+          "bytes": 118,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/error-schedules/000001_0000006_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/error-schedules/000001_0000006_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/error-schedules/000001_0000006_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "74a9b8c462accd22e84d37d6a708855b6cf76aadb29a5731a1f08ea7c43cbc9a",
+          "bytes": 118,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/error-schedules/000002_0000007_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/error-schedules/000002_0000007_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/error-schedules/000002_0000007_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "930bc71f45fe7f56b48e2116b0f4454d093b5c32442610188ac068e134d9271c",
+          "bytes": 118,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/error-schedules/000003_0000019_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/error-schedules/000003_0000019_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/error-schedules/000003_0000019_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "11e1aa3201ac70b92200ded941730d88b3cdc51f4c89a93b3995de9ceadbc317",
+          "bytes": 118,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/error-schedules/000004_0000020_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/error-schedules/000004_0000020_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/error-schedules/000004_0000020_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "01f0598d188164f118e727ea7134beff1ebcafd0d62383e932206a5343baceb0",
+          "bytes": 118,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-01-depth3/error-schedules/000005_0000024_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/error-schedules/000005_0000024_assertion-failed.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/error-schedules/000005_0000024_assertion-failed.txt"
+          ]
+        },
+        {
+          "sha256": "fc62abd32640b060cd68475fee4271acb1e32841fc261de1ba1e68956f3e726d",
+          "bytes": 2955,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/console.log",
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/stdout.log"
+          ]
+        },
+        {
+          "sha256": "c0d43dc5667323d0c65db33cf7a97533a6a9f4abaa4b67fe50a5fec67eb35337",
+          "bytes": 21,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-02-depth3/finished-at.txt",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/started-at.txt"
+          ]
+        },
+        {
+          "sha256": "d028e783d81d692f53ccded6ed914bc2d53579368d51954f7f88f24ae388ade6",
+          "bytes": 2955,
+          "paths": [
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/console.log",
+            "docs/results/table2-reorder3-crosshost-20261122/run-03-depth3/stdout.log"
+          ]
+        },
+        {
+          "sha256": "8f34a43903eeac4d38eff882683b70132e86c42828b41f38f7c30d6c87b7bbd9",
+          "bytes": 72,
+          "paths": [
+            "docs/results/table2-reorder3/run-01-depth3/command.txt",
+            "docs/results/table2-reorder3/run-02-depth3/command.txt",
+            "docs/results/table2-reorder3/run-03-depth3/command.txt"
+          ]
+        }
+      ],
+      "duplicate_policy": "Evidence, repeated error outcomes and per-round empty streams retain independent cohort/round provenance"
+    },
+    "final_new_file_and_git_checks": [
+      {
+        "command": "git diff --no-index --check /dev/null docs/history/reproduction-plan.md",
+        "exit_code": 1,
+        "output": "",
+        "interpretation": "No whitespace diagnostics; --no-index may return 1 for file differences"
+      },
+      {
+        "command": "git diff --no-index --check /dev/null docs/history/week1-results.md",
+        "exit_code": 1,
+        "output": "",
+        "interpretation": "No whitespace diagnostics; --no-index may return 1 for file differences"
+      },
+      {
+        "command": "git diff --no-index --check /dev/null docs/history/week2-reproducibility.md",
+        "exit_code": 1,
+        "output": "",
+        "interpretation": "No whitespace diagnostics; --no-index may return 1 for file differences"
+      },
+      {
+        "command": "git diff --no-index --check /dev/null docs/repository-audit.json",
+        "exit_code": 1,
+        "output": "",
+        "interpretation": "No whitespace diagnostics; --no-index may return 1 for file differences"
+      },
+      {
+        "command": "git diff --cached --quiet",
+        "exit_code": 0,
+        "output": ""
+      },
+      {
+        "command": "git ls-remote origin refs/heads/main",
+        "exit_code": 0,
+        "output": "9efef2b52257fe496e81e985fcd901c89668dc54\trefs/heads/main\n"
+      }
+    ],
+    "documented_python312_commands": [
+      {
+        "command": "python3.12 -B -m unittest discover -s tests",
+        "exit_code": 0,
+        "interpreter": {
+          "executable": "<PYTHON_3_12_EXECUTABLE>",
+          "version": "3.12.16 (main, Nov 24 2026, 16:50:40) [Clang 23.1.3 ]"
+        },
+        "output": ".....................................................BLOCKED: <TMPDIR>/period-synthetic-corrected-baseline-t51iedbz/comparison-1.json\nBLOCKED: <TMPDIR>/period-synthetic-corrected-baseline-t51iedbz/comparison-2.json\nBLOCKED: <TMPDIR>/period-synthetic-corrected-baseline-4bvmpxz1/comparison-1.json\nPASS: <TMPDIR>/period-synthetic-corrected-baseline-6spv1gti/comparison-1.json\nEvidence: <TMPDIR>/period-mocked-podman-bridge-p6qnv6t_/evidence/table2-rootful-resume-20261202T223444-e7iif_q3\nFinal status: INSPECTED_NO_BENCHMARK\nEvidence: <TMPDIR>/period-mocked-podman-bridge-p6qnv6t_/evidence/table2-rootful-resume-20261202T223444-e7iif_q3\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-ltklsgdg/evidence/table2-rootful-resume-20261202T223444-7yu84p87\nBLOCKED: ValueError: startup may execute a historical experiment; not starting this container\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-ltklsgdg/evidence/table2-rootful-resume-20261202T223444-7yu84p87\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-vkse6svk/evidence/table2-rootful-resume-20261202T223444-o13n4q5l\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-vkse6svk/evidence/table2-rootful-resume-20261202T223444-o13n4q5l\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-h30u_f1o/evidence/table2-rootful-resume-20261202T223444-g0hiu1fq\nBLOCKED: ValueError: container does not use the confirmed existing image\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-h30u_f1o/evidence/table2-rootful-resume-20261202T223444-g0hiu1fq\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-_cwhsym5/evidence/table2-rootful-resume-20261202T223444-do5e1uto\nBLOCKED: ValueError: original experiment container was not found; v2 is not selected automatically\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-_cwhsym5/evidence/table2-rootful-resume-20261202T223444-do5e1uto\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-g13pezjs/evidence/table2-rootful-resume-20261202T223444-hqm7_2uq\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-g13pezjs/evidence/table2-rootful-resume-20261202T223444-hqm7_2uq\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-4mo7vva7/evidence/table2-rootful-resume-20261202T223444-gmektknd\nBLOCKED: ValueError: original experiment container was not found; v2 is not selected automatically\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-4mo7vva7/evidence/table2-rootful-resume-20261202T223444-gmektknd\n.Evidence: <TMPDIR>/period-mocked-podman-bridge-qtk8pyll/evidence/table2-rootful-resume-20261202T223444-nus8obny\nBLOCKED: ValueError: synthetic copy-existing-config failed\nFinal status: BLOCKED\nEvidence: <TMPDIR>/period-mocked-podman-bridge-qtk8pyll/evidence/table2-rootful-resume-20261202T223444-nus8obny\n................<REPO_ROOT>/scripts/table2_scheduler_preflight.py:234: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.Num):\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:237: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  result[target.id] = statement.value.n\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:243: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  return node.n\n................................ssss.........<REPO_ROOT>/scripts/table2_scheduler_preflight.py:234: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.Num):\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:237: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  result[target.id] = statement.value.n\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:242: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  if isinstance(node, ast.Num) and type(node.n) is int:\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:243: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  return node.n\n.........................................<REPO_ROOT>/scripts/table2_scheduler_preflight.py:234: DeprecationWarning: ast.Num is deprecated and will be removed in Python 3.14; use ast.Constant instead\n  if isinstance(statement, ast.Assign) and isinstance(statement.value, ast.Num):\n<REPO_ROOT>/scripts/table2_scheduler_preflight.py:237: DeprecationWarning: Attribute n is deprecated and will be removed in Python 3.14; use value instead\n  result[target.id] = statement.value.n\n............................................\n----------------------------------------------------------------------\nRan 206 tests in 1.761s\n\nOK (skipped=4)\n"
+      },
+      {
+        "command": "python3.12 -B -m unittest discover -s orchestration/tests",
+        "exit_code": 0,
+        "interpreter": {
+          "executable": "<PYTHON_3_12_EXECUTABLE>",
+          "version": "3.12.16 (main, Nov 24 2026, 16:50:40) [Clang 23.1.3 ]"
+        },
+        "output": "........................................s..s....\n----------------------------------------------------------------------\nRan 48 tests in 0.103s\n\nOK (skipped=2)\n"
+      }
+    ],
+    "post_review_final_checks": {
+      "commands": [
+        {
+          "command": "git diff --check",
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "command": "git diff --stat",
+          "exit_code": 0,
+          "output": " .gitattributes                                     |   4 +-\n README.md                                          | 364 +++++++++++----------\n docs/official-code-analysis.md                     |   2 +-\n docs/reproduction-plan.md                          |  48 ---\n docs/table2-rq1-finalization-20261125/GIT_SYNC.md  |  36 --\n docs/table2-rq1-finalization-20261125/README.md    |   2 +-\n .../REPRODUCTION_COMMANDS.md                       |  29 ++\n docs/table2-rq1-finalization-20261125/SHA256SUMS   |   9 +-\n .../table2-rq1-finalization-20261125/SUBMISSION.md | 225 +++++++++----\n .../staging-paths.txt                              |  13 -\n .../submission-files.csv                           | 122 -------\n docs/week1-results.md                              |  82 -----\n docs/week2-doublefree.md                           |   6 +-\n docs/week2-reproducibility.md                      | 242 --------------\n docs/week3-independent-reproduction.md             |   2 +-\n scripts/verify_readme_rq1_e2e.sh                   |  44 ++-\n 16 files changed, 425 insertions(+), 805 deletions(-)\n"
+        },
+        {
+          "command": "git diff --cached --quiet",
+          "exit_code": 0,
+          "output": ""
+        }
+      ],
+      "document_manifest": {
+        "status": "PASS",
+        "entries": 11
+      },
+      "protected_original_files_unchanged": 1285,
+      "tags_unchanged": true,
+      "scope": "Only submission/audit completion status and corresponding document hash updated after final review"
+    }
+  },
+  "registry_resolution": {
+    "command": "Docker Registry v2 GET manifests/stable, authenticated public pull token; no layer download",
+    "http_status": 200,
+    "registry_manifest_digest": "sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc",
+    "manifest": {
+      "schemaVersion": 2,
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "config": {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "size": 6099,
+        "digest": "sha256:fcd0a751293a4f6b3d567989357333b0b9bf9448b0b2f6a38580cd691069f312"
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 26708056,
+          "digest": "sha256:f22ccc0b8772d8e1bcb40f137b373686bc27427a70c0e41dd22b38016e09e7e0"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 850,
+          "digest": "sha256:3cf8fb62ba5ffb221a2edb2208741346eb4d2d99a174138e4afbb69ce1fd9966"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 162,
+          "digest": "sha256:e80c964ece6a3edf0db1cfc72ae0e6f0699fb776bbfcc92b708fbb945b0b9547"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 855,
+          "digest": "sha256:6b21c50a9fb78d8e36d8c314cce4737125ac4301dfe05606c33617b2621dae97"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 877,
+          "digest": "sha256:208a0efdb733631a647fb447badc86df71a7988a87eb64be860b9770525824f9"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 375,
+          "digest": "sha256:7c6c7822574bd05688546264bd5fe2de07e413f708e083dd7913402ed0e86990"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 27567090,
+          "digest": "sha256:2eb002f06aa3147b42148147598e06b375b552ebcd8a88fc21ef063876f34dd4"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 378511535,
+          "digest": "sha256:b419ff8b26e7f0b5c6eb31712e04af8472a41d50f24308efd1886b41fb505cf6"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 152,
+          "digest": "sha256:bd70a27a2d06b1942cac87d8fb8945837920f01403a3fbce99a775095ff943c9"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 448972156,
+          "digest": "sha256:56a30865dfcfc1773e067cbe7153cc4aed5eaa4d3d5fa541a15b92e4adc336e5"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 4700,
+          "digest": "sha256:b760a76598b2b7705c3da0c1323b365a399eb4d98769a0e655be8647c5c5f067"
+        },
+        {
+          "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+          "size": 791180854,
+          "digest": "sha256:da4989139322eb43650bfba62d9bdebebd3091e4f3be7e7ca99e6f2181dd7465"
+        }
+      ]
+    },
+    "prior_failed_attempt": "System Python urllib certificate verification failed; switched to system curl with certificate verification enabled"
+  },
+  "limitations": [
+    "Historical ZIP contains 49 identified binary/intermediate artifacts; unchanged pending owner decision on lossless migration",
+    "Existing v1.0 and v1.1 tags predate latest HEAD and these local edits; protected from movement",
+    "Earliest commit is November 8; earlier assignment weekly windows absent and local timestamps cannot prove push deadlines",
+    "Some historical commit subjects lack ID/full name or meaningful description; history retained",
+    "Full 24-round clean-machine execution and historical machine/path dependencies remain outside scope",
+    "Safety-edited clean-container script checked with mocks, not rerun on an actual Linux host",
+    "Six existing unit tests skipped; no PASS claimed for skipped cases",
+    "Credential scanning covers specific token/private-key signatures, not every possible secret format",
+    "Python 3.14 fails frozen preflight tests (legacy ast.Num removed); use the verified Python 3.12 selector"
+  ],
+  "independent_review": {
+    "agent": "小谷 / Antigravity",
+    "initial_audit": "Read-only; confirmed same repository/branch/HEAD/remote and course PDF; found zero-padding comparison bug (fixed), archive build outputs, archived 39 entries, tag mismatch and documentation gaps",
+    "review_rounds": [
+      {
+        "round": 1,
+        "reviewer": "小谷 / Antigravity",
+        "mode": "read-only actual diff review",
+        "outcome": "One documentation compatibility defect requiring repair; protected files, archive, links, manifest and script safety accepted",
+        "finding": "Generic Python 3.6+ offline-test claim includes unsupported Python 3.14",
+        "independent_test_evidence": {
+          "interpreter": "<PYTHON_3_14_EXECUTABLE>, Python 3.14.7",
+          "command": "python3 -B -m unittest discover -s tests",
+          "reported_result": "Ran 206 tests in 1.607s; FAILED (failures=5, errors=9, skipped=4)",
+          "provenance": "Reported by independent reviewer; primary agent did not rerun on 3.14"
+        },
+        "fix": "README selects Python 3.12, limitations and reproduction guide state removed ast.Num API; protected code unchanged",
+        "secondary_finding": "Audit needed explicit interpreter and final review status; recorded now"
+      },
+      {
+        "round": 2,
+        "reviewer": "小谷 / Antigravity",
+        "outcome": "PASS; no new blocking findings",
+        "mode": "Read-only independent final acceptance; no experiment or Git writes",
+        "interpreter": "<PYTHON_3_12_EXECUTABLE>, Python 3.12.16",
+        "reported_commands": [
+          {
+            "command": "python3.12 -B -m unittest discover -s tests",
+            "exit_code": 0,
+            "output": "Ran 206 tests in 1.848s; OK (skipped=4)"
+          },
+          {
+            "command": "python3.12 -B -m unittest discover -s orchestration/tests",
+            "exit_code": 0,
+            "output": "Ran 48 tests in 0.104s; OK (skipped=2)"
+          }
+        ],
+        "reported_checks": [
+          "33 Markdown files, 272 local links, 21 anchors: zero issues",
+          "11/11 editable document hashes valid",
+          "All shell scripts parse; git diff --check clean",
+          "Protected experiment/evidence/frozen/vendor/config diffs empty; original tags unchanged",
+          "Remaining archive/tag/weekly-history/commit-format issues disclosed accurately"
+        ],
+        "provenance": "Independent reviewer reported these results by Orca mail; not relabelled as primary-agent executions"
+      }
+    ],
+    "scope": "Existing Antigravity session confirmed direct access to the same original repository; no new worktree",
+    "final_verdict": "PASS within the requested organization scope; no third round"
+  },
+  "verification_script_sources": {
+    "cs340-audit-evidence.py": "from pathlib import Path, PurePosixPath\nimport subprocess,hashlib,json,zipfile,tarfile,collections,tempfile,sys,re\nroot=Path.cwd()\nout=Path(\"<AUDIT_WORKDIR>\")\nbaseline=json.loads((out/\"baseline.json\").read_text())\ntracked=list(baseline[\"files\"])\nresult={\"command\":\"python3 -B /tmp/cs340-audit-evidence.py\",\"exit_code\":0}\npayload={}\narchives=[]\nbinary=[]\nfor name in tracked:\n    p=root/name\n    if not p.is_file(): continue\n    if name.endswith(\".zip\"):\n        with zipfile.ZipFile(p) as z:\n            assert z.testzip() is None,name\n            infos=z.infolist()\n            assert len({i.filename for i in infos})==len(infos)\n            record={\"path\":name,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"members\":len(infos),\"bytes\":p.stat().st_size,\"CRC\":\"PASS\"}\n            for i in infos:\n                parts=PurePosixPath(i.filename).parts\n                assert not i.filename.startswith(\"/\") and \"..\" not in parts\n                if not i.is_dir():\n                    data=z.read(i.filename)\n                    if data.startswith((b\"\\x7fELF\",b\"BC\\xc0\\xde\")) or i.filename.endswith((\".bc\",\".o\",\".npz\",\".npy\")):\n                        binary.append({\"archive\":name,\"member\":i.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"kind\":\"ELF\" if data.startswith(b\"\\x7fELF\") else \"intermediate\"})\n            if \"PACKAGE_SHA256SUMS\" in z.namelist():\n                for line in z.read(\"PACKAGE_SHA256SUMS\").decode().splitlines():\n                    h,n=line.split(\"  \",1); data=z.read(n)\n                    assert hashlib.sha256(data).hexdigest()==h\n                    payload[n]=data\n                record[\"payload_manifest\"]=\"PASS\"\n            if \"ARCHIVE_MANIFEST.json\" in z.namelist():\n                members=json.loads(z.read(\"ARCHIVE_MANIFEST.json\"))[\"members\"]\n                assert {m[\"member\"] for m in members}=={i.filename for i in infos if not i.is_dir()}-{\"ARCHIVE_MANIFEST.json\"}\n                for m in members:\n                    data=z.read(m[\"member\"])\n                    assert len(data)==m[\"bytes\"] and hashlib.sha256(data).hexdigest()==m[\"sha256\"]\n                    if m[\"member\"].startswith(\"repository/\"):\n                        n=m[\"member\"][len(\"repository/\"):]\n                        assert n not in payload or payload[n]==data\n                        payload[n]=data\n                record[\"payload_manifest\"]=\"PASS\"\n            archives.append(record)\n    elif name.endswith(\".tar.gz\"):\n        with tarfile.open(p) as z:\n            for m in z:\n                assert \"..\" not in PurePosixPath(m.name).parts and not m.name.startswith(\"/\")\n                if m.isfile(): z.extractfile(m).read()\n            archives.append({\"path\":name,\"integrity\":\"PASS\",\"members\":len(z.getmembers())})\nrestored=out/\"restored-evidence\"\nrestored.mkdir(exist_ok=True)\nfor n,data in payload.items():\n    assert n.startswith(\"docs/\")\n    p=restored/n\n    p.parent.mkdir(parents=True,exist_ok=True)\n    if p.exists(): assert p.read_bytes()==data\n    else: p.write_bytes(data)\nsys.path[:0]=[str(root/\"orchestration\"),str(root/\"scripts\")]\nfrom rq1_integrity import verify_tree\nverified=[]\nfor n in (\"docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf\",\"docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a\",\"docs/frozen/table2-rq1-reorder3-pilot-20261124\",\"docs/frozen/table2-rq1-reorder3-formal-20261124\",\"docs/frozen/table2-rq1-twelve-formal-20261124\"):\n    v=verify_tree(restored/n)\n    verified.append({k:v[k] for k in (\"status\",\"manifests\",\"entries\")}|{\"path\":n})\n# Ordinary checkout manifests: distinguish archived omissions from corruption.\nmanifests=[]\nfor n in tracked:\n    if not n.endswith(\"/SHA256SUMS\") or \"finalization\" in n: continue\n    p=root/n; missing=[]; checked=0\n    for line in p.read_text().splitlines():\n        match=re.match(r\"^([0-9a-f]{64}) [ *](.+)$\",line)\n        assert match,(n,line)\n        h,rel=match.groups()\n        target=p.parent/rel\n        if target.is_file(): data=target.read_bytes(); checked+=1\n        else:\n            key=target.relative_to(root).as_posix()\n            assert key in payload,(n,rel)\n            data=payload[key]; missing.append(rel)\n        assert hashlib.sha256(data).hexdigest()==h,(n,rel)\n    manifests.append({\"path\":n,\"checked_on_disk\":checked,\"archived_entries\":len(missing),\"status\":\"PASS_AFTER_RESTORATION\" if missing else \"PASS\"})\n# Identity checks do not run any binary.\nprotected=[n for n in tracked if n.startswith((\"docs/results/\",\"docs/evidence/\",\"docs/frozen/\",\"scripts/vendor/\",\"config/\"))]\nassert all((root/n).is_file() and hashlib.sha256((root/n).read_bytes()).hexdigest()==baseline[\"files\"][n] for n in protected)\np=root/\"scripts/vendor/period_b6f72a7\"\nvendor=json.loads((p/\"SOURCE_MANIFEST.json\").read_text())\nfor item in vendor[\"files\"]: assert hashlib.sha256((p/item[\"path\"]).read_bytes()).hexdigest()==item[\"sha256\"]\n# Regenerate only data summaries in temporary evidence space.\ncmd=[sys.executable,\"-B\",str(root/\"scripts/table2_rq1_report.py\"),\"--session\",str(restored/\"docs/results/table2-rq1-recovered-session-20261124T180224Z-210n7nbf\"),\"--output\",str(out/\"regenerated\")]\nrun=subprocess.run(cmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)\nassert run.returncode==0,run.stdout\nimport csv,math\ncurrent=list(csv.DictReader((root/\"docs/results/table2-rq1-batch-20261124T185640Z-re9h7z8a/statistics/group-statistics.csv\").open(newline=\"\")))\nnew=list(csv.DictReader((out/\"regenerated/group-statistics.csv\").open(newline=\"\")))\nassert len(current)==len(new)==8\nmax_delta=0\nfor a,b in zip(current,new):\n    assert a.keys()==b.keys()\n    for k in a:\n        if a[k]==b[k]: continue\n        av,bv=float(a[k]),float(b[k]); assert math.isclose(av,bv,rel_tol=1e-12,abs_tol=1e-12),(k,av,bv)\n        max_delta=max(max_delta,abs(av-bv))\nrounds=list(csv.DictReader((out/\"regenerated/per-round.csv\").open(newline=\"\")))\nassert len(rounds)==24\nresult.update(archives=archives,archived_binary_artifacts=binary,restored_original_files=len(payload),restoration_scope=\"Archived evidence only; no second Git checkout or project copy\",restored_integrity=verified,checkout_manifests=manifests,protected_original_files=len(protected),vendor_manifest=\"PASS\",report_regeneration={\"command\":\" \".join(cmd),\"exit_code\":run.returncode,\"output\":run.stdout,\"rounds\":len(rounds),\"groups\":len(new),\"maximum_numeric_delta\":max_delta})\n(out/\"evidence-audit.json\").write_text(json.dumps(result,indent=2))\nprint(\"Archives:\",len(archives),\"PASS; archived build/intermediate artifacts:\",len(binary))\nprint(\"Restored original evidence files:\",len(payload))\nprint(\"Restored manifests:\",sum(v[\"manifests\"] for v in verified),\"entries:\",sum(v[\"entries\"] for v in verified))\nprint(\"Checkout manifests:\",len(manifests),\"archived omissions:\",sum(v[\"archived_entries\"] for v in manifests))\nprint(\"Protected original files unchanged:\",len(protected))\nprint(\"Formal data:\",len(rounds),\"rounds;\",len(new),\"groups; maximum numeric delta\",max_delta)\n",
+    "cs340-e2e-safety-check.py": "from pathlib import Path\nimport subprocess,os,tempfile,json,re,shlex,sys\nroot=Path.cwd()\nout=Path(\"<AUDIT_WORKDIR>\")\nbase=Path(tempfile.mkdtemp(prefix=\"cs340-e2e-mock-\"))\nbin=base/\"bin\"; bin.mkdir()\nperiod=base/\"PERIOD\"\nbench=period/\"evaluation/CS/reorder_3\"; bench.mkdir(parents=True)\nruntime=period/\"tool/staticAnalysis/DBDS-INSTRU\"; runtime.mkdir(parents=True)\n(runtime/\"DBDSFunction.o\").write_text(\"synthetic; never executed\")\nfor path in (bench/\"cleanDIR.sh\",period/\"tool/staticAnalysis/staticAnalysis.sh\",runtime/\"dbds-clang-fast++\"):\n    path.parent.mkdir(parents=True,exist_ok=True); path.write_text(\"#!/bin/bash\\nexit 0\\n\"); path.chmod(0o755)\n(bench/\"reorder_3_bad.c\").write_text(\"synthetic source; never compiled\")\ndef tool(name,body):\n    p=bin/name; p.write_text(\"#!\"+sys.executable+\"\\n\"+body); p.chmod(0o755)\ntool(\"git\",\"print('b6f72a7b06d01ffa7114b640312873ec2578a5ea')\\n\")\ntool(\"clang\",\"import sys\\nprint('synthetic compiler (mock only)')\\n\")\ntool(\"date\",\"import time,sys,subprocess\\nif sys.argv[-1]=='+%s%N': print(time.time_ns())\\nelse: subprocess.run(['/bin/date']+sys.argv[1:],check=True)\\n\")\ntool(\"nproc\",\"print(8)\\n\")\ntool(\"taskset\",\"print('pid 1 current affinity list: 0-7')\\n\")\ntool(\"chrt\",\"import sys\\nsys.exit(0)\\n\")\ntool(\"python3\",f\"\"\"import sys,os,re\nfrom pathlib import Path\nargs=sys.argv[1:]\nif '--version' in args:\n    print('Python 3.6.9 (synthetic mock)'); sys.exit(0)\nif '--scheduler' in args:\n    mode=args[args.index('--scheduler')+1]\n    log=(Path({str(root)!r})/'docs/results/readme-e2e-verification/reorder_3_bad'/mode/'stdout.log').read_text()\n    log=re.sub(r'\\\\x1b\\\\[[0-9;]*m','',log)\n    if os.environ.get('MOCK_CASE')=='bad-count': log=log.replace('Total Error Interleavings: 6','Total Error Interleavings: 0')\n    print(log,end='')\n    sys.exit(7 if os.environ.get('MOCK_CASE')=='driver-failure' else 0)\nif '--output' in args: Path(args[args.index('--output')+1]).write_text('{{\"synthetic\":true}}')\nsys.exit(0)\n\"\"\")\n# The mock linker creates a text artifact; it never invokes a compiler.\np=runtime/\"dbds-clang-fast++\"\np.write_text(\"#!/bin/bash\\nprintf 'synthetic non-executable bytes\\\\n' > reorder_3_bad\\n\");p.chmod(0o755)\nenv=dict(os.environ,PERIOD_ROOT=str(period),PATH=str(bin)+os.pathsep+os.environ[\"PATH\"])\nchecks=[]\nfor case in (\"original-archived-counts\",\"driver-failure\",\"bad-count\",\"existing-output\",\"relative-output\"):\n    output=base/case\n    if case==\"existing-output\":\n        output.mkdir();(output/\"sentinel\").write_text(\"preserve\")\n    e=dict(env,OUT_DIR=\"relative\" if case==\"relative-output\" else str(output),MOCK_CASE=case)\n    command=[\"bash\",str(root/\"scripts/verify_readme_rq1_e2e.sh\")]\n    r=subprocess.run(command,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)\n    expected=0 if case==\"original-archived-counts\" else 2 if case in (\"existing-output\",\"relative-output\") else 1\n    assert r.returncode==expected,(case,r.returncode,r.stdout[-2000:])\n    if case==\"existing-output\": assert list(output.iterdir())==[output/\"sentinel\"] and (output/\"sentinel\").read_text()==\"preserve\"\n    if case not in (\"existing-output\",\"relative-output\"):\n        assert (output/\"script-exit-code.txt\").read_text().strip()==str(expected)\n        assert (output/\"SHA256SUMS\").is_file()\n    checks.append({\"case\":case,\"command\":command,\"exit_code\":r.returncode,\"expected_exit_code\":expected,\"output\":r.stdout})\ndata={\"command\":\"python3 -B /tmp/cs340-e2e-safety-check.py\",\"exit_code\":0,\"scope\":\"Mock tools and archived stdout only; no Linux scheduling, build or target execution\",\"checks\":checks}\n(out/\"script-safety.json\").write_text(json.dumps(data,indent=2))\nprint(\"PASS: five mocked script checks; expected exit codes 0,1,1,2,2; existing evidence sentinel unchanged\")\n",
+    "cs340-check-links-and-files.py": "from pathlib import Path\nimport subprocess,hashlib,json,re,collections,urllib.parse,unicodedata\nroot=Path.cwd();out=Path(\"<AUDIT_WORKDIR>\")\ntracked=[p for p in subprocess.check_output([\"git\",\"ls-files\",\"--cached\",\"--others\",\"--exclude-standard\",\"-z\"]).decode().split(\"\\0\") if p and (root/p).is_file()]\ndef slug(t):\n    t=re.sub(r\"<[^>]*>\",\"\",t).replace(chr(96),\"\").replace(\"*\",\"\")\n    t=re.sub(r\"\\[([^\\]]+)\\]\\([^)]+\\)\",r\"\\1\",t)\n    return \"\".join(c for c in t.strip().lower() if not unicodedata.category(c).startswith((\"P\",\"S\")) or c in \"-_\").replace(\" \",\"-\")\ndef prose(t):\n    lines=[];fence=None\n    for l in t.splitlines():\n        m=re.match(r\"^\\s*(\\x60{3,}|~{3,})\",l)\n        if m:\n            if fence is None:fence=m[1][0]\n            elif fence==m[1][0]:fence=None\n            continue\n        if fence is None:lines.append(l)\n    return \"\\n\".join(lines)\ndef anchors(path):\n    t=prose(path.read_text());ids=set(re.findall(r'\\bid=[\"\\']([^\"\\']+)[\"\\']',t));counts=collections.Counter()\n    for title in re.findall(r\"^#{1,6}\\s+(.+?)\\s*#*\\s*$\",t,re.M):\n        s=slug(title);n=counts[s];counts[s]+=1;ids.add(s+(\"-\"+str(n) if n else \"\"))\n    return ids\nissues=[];links=0;anchored=0\nfor n in tracked:\n    if not n.endswith(\".md\"):continue\n    p=root/n;t=prose(p.read_text())\n    for m in re.finditer(r\"!?\\[[^\\]]*\\]\\(([^)\\s]+)(?:\\s+[^)]*)?\\)\",t):\n        dest=m[1].strip(\"<>\")\n        if re.match(r\"^[a-zA-Z][\\w+.-]*:\",dest) or dest.startswith(\"//\"):continue\n        dest=urllib.parse.unquote(dest);path,_,anchor=dest.partition(\"#\")\n        target=(p.parent/path).resolve() if path else p\n        links+=1\n        if not target.exists():issues.append({\"source\":n,\"target\":dest,\"reason\":\"missing path\"});continue\n        if anchor and target.suffix==\".md\":\n            anchored+=1\n            if anchor not in anchors(target):issues.append({\"source\":n,\"target\":dest,\"reason\":\"missing anchor\"})\nsecret_re=re.compile(rb\"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,}|AKIA[A-Z0-9]{16}|sk-proj-[A-Za-z0-9_-]{40,})\")\nsecrets=[];build=[];large=[];traces=[];hashes=collections.defaultdict(list)\nfor n in tracked:\n    p=root/n;data=p.read_bytes();hashes[hashlib.sha256(data).hexdigest()].append(n)\n    if len(data)>50000000:large.append({\"path\":n,\"bytes\":len(data)})\n    if len(data)>5000000 and (\"trace\" in n or n.endswith(\".log\")):traces.append({\"path\":n,\"bytes\":len(data)})\n    if data.startswith((b\"\\x7fELF\",b\"BC\\xc0\\xde\",b\"\\xcf\\xfa\\xed\\xfe\",b\"\\xfe\\xed\\xfa\\xcf\",b\"MZ\")):build.append(n)\n    if secret_re.search(data):secrets.append(n)\nduplicates=[{\"sha256\":h,\"bytes\":(root/ns[0]).stat().st_size,\"paths\":ns} for h,ns in hashes.items() if len(ns)>1]\ndata={\"command\":\"python3 -B /tmp/cs340-check-links-and-files.py\",\"exit_code\":1 if issues or secrets or large or build else 0,\"markdown_files\":sum(n.endswith(\".md\") for n in tracked),\"local_links\":links,\"anchor_links\":anchored,\"issues\":issues,\"files\":len(tracked),\"counts\":dict(collections.Counter(n.split(\"/\")[0] for n in tracked)),\"over_50MB\":large,\"large_traces_over_5MB\":traces,\"loose_build_products\":build,\"credential_pattern_hits\":secrets,\"credential_scope\":\"Working-tree files; specific private-key/GitHub/AWS/OpenAI token signatures; not a general absence guarantee\",\"duplicate_groups\":duplicates,\"duplicate_policy\":\"Evidence, repeated error outcomes and per-round empty streams retain independent cohort/round provenance\"}\n(out/\"links-files.json\").write_text(json.dumps(data,indent=2))\nprint(json.dumps({k:v for k,v in data.items() if k not in (\"duplicate_groups\",)},indent=2))\n",
+    "cs340-git-path-security.py": "from pathlib import Path\nimport subprocess,json,hashlib,zipfile,re,collections\nroot=Path.cwd();out=Path(\"<AUDIT_WORKDIR>\")\nrecords=[]\ncommands=[\n(\"git diff --check\",[\"git\",\"diff\",\"--check\"]),\n(\"git diff --stat\",[\"git\",\"diff\",\"--stat\"]),\n(\"git status --short --branch\",[\"git\",\"status\",\"--short\",\"--branch\"]),\n(\"git check-ignore -v -- expected generated files\",[\"git\",\"check-ignore\",\"-v\",\"results/new-check/summary.tsv\",\"build/a.o\",\"test.qcow2\",\".env\",\"private.pem\",\".DS_Store\",\"generated.npy\"]),\n(\"git check-attr text -- protected evidence\",[\"git\",\"check-attr\",\"text\",\"--\",\"docs/results/readme-e2e-verification/environment.txt\",\"docs/results/extension-wsl-cores/SHA256SUMS\",\"scripts/verify_readme_rq1_e2e.sh\"]),\n]\nfor label,cmd in commands:\n    r=subprocess.run(cmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)\n    records.append({\"command\":label,\"argv\":cmd,\"exit_code\":r.returncode,\"output\":r.stdout})\nassert all(r[\"exit_code\"]==0 for r in records)\n# Verify editable-document SHA manifest separately, after intentional refresh.\nmanifest=root/\"docs/table2-rq1-finalization-20261125/SHA256SUMS\"\nfor line in manifest.read_text().splitlines():\n    h,n=line.split(\"  \",1);assert hashlib.sha256((manifest.parent/n).read_bytes()).hexdigest()==h,n\n# Check affected in-container repository references without running the script.\npaths=sorted(set(re.findall(r\"/repo/(scripts/[A-Za-z0-9_.-]+)\",(root/\"scripts/verify_readme_rq1_e2e.sh\").read_text())))\nassert all((root/p).is_file() for p in paths)\n# Inspect all reachable object sizes; no Git writes.\nobjects=subprocess.check_output([\"git\",\"rev-list\",\"--objects\",\"--all\"])\nr=subprocess.run([\"git\",\"cat-file\",\"--batch-check=%(objectname) %(objecttype) %(objectsize) %(rest)\"],input=objects,stdout=subprocess.PIPE,check=True)\nlarge=[]\nmaximum=0\nfor line in r.stdout.decode().splitlines():\n    bits=line.split(\" \",3)\n    if len(bits)>2 and bits[1]==\"blob\":\n        size=int(bits[2]);maximum=max(maximum,size)\n        if size>50000000:large.append({\"object\":bits[0],\"bytes\":size,\"path\":bits[3] if len(bits)>3 else None})\nsecret=re.compile(rb\"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,}|AKIA[A-Z0-9]{16}|sk-proj-[A-Za-z0-9_-]{40,})\")\nhits=[];members=0;max_member=0\nfor p in root.glob(\"docs/**/*.zip\"):\n    with zipfile.ZipFile(p) as z:\n        for i in z.infolist():\n            if i.is_dir():continue\n            data=z.read(i.filename);members+=1;max_member=max(max_member,len(data))\n            if secret.search(data):hits.append({\"archive\":str(p.relative_to(root)),\"member\":i.filename})\nassert not hits and not large\ndata={\"commands\":records,\"document_manifest\":{\"entries\":len(manifest.read_text().splitlines()),\"status\":\"PASS\"},\"script_repository_paths\":paths,\"git_reachable_blobs_over_50MB\":large,\"git_largest_reachable_blob_bytes\":maximum,\"archive_credential_pattern_hits\":hits,\"archive_members_scanned\":members,\"archive_largest_member_bytes\":max_member,\"exit_code\":0}\n(out/\"git-path-security.json\").write_text(json.dumps(data,indent=2))\nprint(\"PASS: diff whitespace, ignore/EOL rules, document hashes and\",len(paths),\"script paths\")\nprint(\"Git largest reachable blob bytes:\",maximum,\"; >50MB:\",len(large))\nprint(\"Archive members scanned for credential signatures:\",members,\"; hits:\",len(hits))\n",
+    "cs340-assemble-audit.py": "from pathlib import Path\nimport json,hashlib,subprocess,collections\nroot=Path.cwd();out=Path(\"<AUDIT_WORKDIR>\")\nbaseline=json.loads((out/\"baseline.json\").read_text())\nparts={n:json.loads((out/(n+\".json\")).read_text()) for n in (\"unit-tests\",\"orchestration-tests\",\"shell-syntax\",\"wsl-statistics\",\"evidence-audit\",\"script-safety\",\"git-path-security\",\"frozen-pilot\")}\n# Non-scientific historical document paths are updated after their move.\np=root/\"docs/history/week1-results.md\"\nt=p.read_text()\nfor n in (\"week1-results.md\",\"reproduction-plan.md\"):t=t.replace(\"docs/\"+n,\"docs/history/\"+n)\np.write_text(t)\ncurrent=[p for p in subprocess.check_output([\"git\",\"ls-files\",\"--cached\",\"--others\",\"--exclude-standard\",\"-z\"]).decode().split(\"\\0\") if p and (root/p).is_file()]\nnew=[p for p in current if p not in baseline[\"files\"]]\nremoved=[p for p in baseline[\"files\"] if not (root/p).is_file()]\nchanged=[p for p in current if p in baseline[\"files\"] and hashlib.sha256((root/p).read_bytes()).hexdigest()!=baseline[\"files\"][p]]\nmoves=[{\"from\":\"docs/\"+n,\"to\":\"docs/history/\"+n} for n in (\"week1-results.md\",\"week2-reproducibility.md\",\"reproduction-plan.md\")]\noldmanifest=subprocess.check_output([\"git\",\"show\",\"HEAD:docs/table2-rq1-finalization-20261125/SHA256SUMS\"]).decode()\nreport={\n\"schema\":\"cs340-final-repository-audit-v1\",\"date\":\"2026-12-02\",\"status\":\"Awaiting independent review\",\n\"repository\":{\"root\":str(root),\"branch\":\"main\",\"remote\":\"https://github.com/kiritojie/cs340-period-replication.git\",\"baseline_head\":baseline[\"head\"],\"fetch\":{\"command\":\"git fetch origin\",\"exit_code\":0,\"divergence_command\":\"git rev-list --left-right --count HEAD...origin/main\",\"output\":\"0\\\\t0\",\"working_tree_before\":\"clean\",\"action\":\"Already identical; no merge needed\"},\"tags_before\":baseline[\"tags\"],\"tags_after\":subprocess.check_output([\"git\",\"show-ref\",\"--tags\"]).decode(),\"index_changed\":False,\"commit_push_release_performed\":False},\n\"course_pdf\":{\"path\":\"<COURSE_MATERIALS>/2609_CS340_Research_Paper_Replication.pdf\",\"sha256\":hashlib.sha256(Path(\"<COURSE_MATERIALS>/2609_CS340_Research_Paper_Replication.pdf\").read_bytes()).hexdigest(),\"pages\":5,\"read\":\"All pages extracted with pypdf; page 4 rendered and visually inspected\",\"rubric\":{\"Weekly Commits\":30,\"Reproducibility and Environment\":25,\"README and Code Quality\":25,\"Individual Contributions\":10,\"Commit Quality and Repository Management\":10}},\n\"inventory\":{\"before_files\":len(baseline[\"files\"]),\"before_counts\":baseline[\"counts\"],\"after_files_excluding_this_audit\":len(current),\"after_counts_excluding_this_audit\":dict(collections.Counter(p.split(\"/\")[0] for p in current)),\"moved\":moves,\"added_excluding_moves\":sorted(set(new)-{m[\"to\"] for m in moves}),\"removed_excluding_moves\":sorted(set(removed)-{m[\"from\"] for m in moves}),\"modified\":changed,\"README_bytes_before\":len(subprocess.check_output([\"git\",\"show\",\"HEAD:README.md\"])),\"README_bytes_after\":(root/\"README.md\").stat().st_size,\"new_audit_file\":\"docs/repository-audit.json\"},\n\"integrity_policy\":{\"scientific_data_and_frozen_config\":\"All 1285 protected current original files remain byte-identical; archives and experiment manifests unchanged\",\"editable_document_manifest\":{\"path\":\"docs/table2-rq1-finalization-20261125/SHA256SUMS\",\"original_sha256\":baseline[\"files\"][\"docs/table2-rq1-finalization-20261125/SHA256SUMS\"],\"original_contents\":oldmanifest,\"change\":\"Refresh only 3 changed document hashes; remove 3 obsolete submission-aid entries\"},\"no_scientific_experiment\":True,\"no_core_schedule_change\":True,\"no_frozen_config_change\":True},\n\"checks\":parts,\n\"registry_resolution\":{\"command\":\"Docker Registry v2 GET manifests/stable, authenticated public pull token; no layer download\",\"http_status\":200,\"registry_manifest_digest\":\"sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc\",\"manifest\":json.loads(Path(\"/tmp/cs340-registry-manifest.json\").read_text()),\"prior_failed_attempt\":\"System Python urllib certificate verification failed; switched to system curl with certificate verification enabled\"},\n\"limitations\":[\"Historical ZIP contains 49 identified binary/intermediate artifacts; unchanged pending owner decision on lossless migration\",\"Existing v1.0 and v1.1 tags predate latest HEAD and these local edits; protected from movement\",\"Earliest commit is November 8; earlier assignment weekly windows absent and local timestamps cannot prove push deadlines\",\"Some historical commit subjects lack ID/full name or meaningful description; history retained\",\"Full 24-round clean-machine execution and historical machine/path dependencies remain outside scope\",\"Safety-edited clean-container script checked with mocks, not rerun on an actual Linux host\",\"Six existing unit tests skipped; no PASS claimed for skipped cases\",\"Credential scanning covers specific token/private-key signatures, not every possible secret format\"],\n\"independent_review\":{\"agent\":\"小谷 / Antigravity\",\"session\":\"<REVIEW_SESSION>\",\"initial_audit\":\"Read-only; confirmed same repository/branch/HEAD/remote and course PDF; found zero-padding comparison bug (fixed), archive build outputs, archived 39 entries, tag mismatch and documentation gaps\",\"review_rounds\":[]},\n\"verification_script_sources\":{n:Path(\"/tmp/\"+n).read_text() for n in (\"cs340-audit-evidence.py\",\"cs340-e2e-safety-check.py\",\"cs340-check-links-and-files.py\",\"cs340-git-path-security.py\")},\n}\nassert report[\"repository\"][\"tags_before\"]==report[\"repository\"][\"tags_after\"]\n(root/\"docs/repository-audit.json\").write_text(json.dumps(report,ensure_ascii=False,indent=2)+\"\\n\")\nprint(\"Created docs/repository-audit.json; before files\",len(baseline[\"files\"]),\"after\",len(current)+1)\n"
+  },
+  "privacy": {
+    "policy": "Public audit copy: local path prefixes and unnecessary mock-host identifiers are redacted; original experiment evidence is unchanged.",
+    "placeholders": {
+      "<REPO_ROOT>": "Repository root",
+      "<COURSE_MATERIALS>": "Local course material directory",
+      "<TMPDIR>": "Local temporary directory",
+      "<AUDIT_WORKDIR>": "Temporary offline-audit workspace",
+      "<PYTHON_3_12_EXECUTABLE>": "Python 3.12 interpreter; exact version retained alongside",
+      "<PYTHON_3_14_EXECUTABLE>": "Python 3.14 interpreter; exact version retained alongside",
+      "<LOCAL_HOST>": "Hostname of the nonexperimental mock-check host",
+      "<REVIEW_SESSION>": "Internal review-session identifier"
+    },
+    "preserved": "Test counts/outcomes, exit codes, timings, evidence hashes, archive members, scientific environment versions, relative repository paths and review findings.",
+    "historical_scope": "Inventory sizes, command outputs and helper sources describe the dated audit, with declared display redactions; they are not current live-state claims."
+  },
+  "publication_polish": {
+    "scope": "Only public-audit privacy, durable README/SUBMISSION wording, finish() sealing status and the affected document checksum; third-party verdict supplied by owner: PASS WITH LIMITATIONS.",
+    "privacy_check": {
+      "command": "recursive public-audit redaction and invariant comparison",
+      "exit_code": 0,
+      "preserved_numeric_hash_and_array_values": 715,
+      "checks_equal_after_declared_redaction": true,
+      "remaining_personal_path_or_host_tokens": 0
+    },
+    "finish_only_check": {
+      "scope": "Extracted finish() only; synthetic evidence, no target/build/container execution",
+      "exit_code": 0,
+      "checks": [
+        {
+          "case": "incoming-0-seal-success",
+          "incoming_exit": 0,
+          "injected_seal_failure": false,
+          "command": "bash -c 'set -euo pipefail\nfinish() {\n  local status=$?\n  trap - EXIT\n  printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n  if ! (cd \"$OUT_DIR\" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS); then\n    [[ \"$status\" -ne 0 ]] || status=1\n    printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n    rm -f \"$OUT_DIR/SHA256SUMS\" || true\n    echo \"Failed to generate SHA256SUMS; evidence retained (exit $status)\" >&2\n  fi\n  exit \"$status\"\n}\n\nOUT_DIR=\"$1\"\ntrap finish EXIT\nexit \"$2\"\n' finish-only <CHECK_WORKDIR>/incoming-0-seal-success 0",
+          "exit_code": 0,
+          "saved_exit_code": 0,
+          "expected_exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "partial_manifest_absent": null,
+          "manifest_verified": true
+        },
+        {
+          "case": "incoming-7-seal-success",
+          "incoming_exit": 7,
+          "injected_seal_failure": false,
+          "command": "bash -c 'set -euo pipefail\nfinish() {\n  local status=$?\n  trap - EXIT\n  printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n  if ! (cd \"$OUT_DIR\" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS); then\n    [[ \"$status\" -ne 0 ]] || status=1\n    printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n    rm -f \"$OUT_DIR/SHA256SUMS\" || true\n    echo \"Failed to generate SHA256SUMS; evidence retained (exit $status)\" >&2\n  fi\n  exit \"$status\"\n}\n\nOUT_DIR=\"$1\"\ntrap finish EXIT\nexit \"$2\"\n' finish-only <CHECK_WORKDIR>/incoming-7-seal-success 7",
+          "exit_code": 7,
+          "saved_exit_code": 7,
+          "expected_exit_code": 7,
+          "stdout": "",
+          "stderr": "",
+          "partial_manifest_absent": null,
+          "manifest_verified": true
+        },
+        {
+          "case": "incoming-0-seal-failure",
+          "incoming_exit": 0,
+          "injected_seal_failure": true,
+          "command": "bash -c 'set -euo pipefail\nfinish() {\n  local status=$?\n  trap - EXIT\n  printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n  if ! (cd \"$OUT_DIR\" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS); then\n    [[ \"$status\" -ne 0 ]] || status=1\n    printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n    rm -f \"$OUT_DIR/SHA256SUMS\" || true\n    echo \"Failed to generate SHA256SUMS; evidence retained (exit $status)\" >&2\n  fi\n  exit \"$status\"\n}\n\nOUT_DIR=\"$1\"\ntrap finish EXIT\nexit \"$2\"\n' finish-only <CHECK_WORKDIR>/incoming-0-seal-failure 0",
+          "exit_code": 1,
+          "saved_exit_code": 1,
+          "expected_exit_code": 1,
+          "stdout": "",
+          "stderr": "injected SHA256SUMS generation failure\nFailed to generate SHA256SUMS; evidence retained (exit 1)\n",
+          "partial_manifest_absent": true,
+          "manifest_verified": false
+        },
+        {
+          "case": "incoming-7-seal-failure",
+          "incoming_exit": 7,
+          "injected_seal_failure": true,
+          "command": "bash -c 'set -euo pipefail\nfinish() {\n  local status=$?\n  trap - EXIT\n  printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n  if ! (cd \"$OUT_DIR\" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS); then\n    [[ \"$status\" -ne 0 ]] || status=1\n    printf '\"'\"'%s\\n'\"'\"' \"$status\" > \"$OUT_DIR/script-exit-code.txt\"\n    rm -f \"$OUT_DIR/SHA256SUMS\" || true\n    echo \"Failed to generate SHA256SUMS; evidence retained (exit $status)\" >&2\n  fi\n  exit \"$status\"\n}\n\nOUT_DIR=\"$1\"\ntrap finish EXIT\nexit \"$2\"\n' finish-only <CHECK_WORKDIR>/incoming-7-seal-failure 7",
+          "exit_code": 7,
+          "saved_exit_code": 7,
+          "expected_exit_code": 7,
+          "stdout": "",
+          "stderr": "injected SHA256SUMS generation failure\nFailed to generate SHA256SUMS; evidence retained (exit 7)\n",
+          "partial_manifest_absent": true,
+          "manifest_verified": false
+        }
+      ]
+    },
+    "minimal_checks": [
+      {
+        "command": "bash -n scripts/verify_readme_rq1_e2e.sh",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "affected_markdown_links_checked": 50,
+    "scientific_experiments_run": false,
+    "new_final_review": {
+      "reviewer": "小谷 / Antigravity",
+      "verdict": "PASS",
+      "mode": "One final read-only verification of the three publication details; no experiment, container E2E or Git writes.",
+      "reported_checks": {
+        "original_numeric_hash_array_invariants_preserved": 715,
+        "personal_path_host_session_hits": 0,
+        "document_manifest_entries_valid": 11,
+        "affected_document_links_valid": 50,
+        "finish_cases": [
+          {
+            "incoming": 0,
+            "seal": "success",
+            "exit_code": 0,
+            "saved_exit_code": 0
+          },
+          {
+            "incoming": 0,
+            "seal": "failure",
+            "exit_code": 1,
+            "saved_exit_code": 1
+          },
+          {
+            "incoming": 7,
+            "seal": "success",
+            "exit_code": 7,
+            "saved_exit_code": 7
+          },
+          {
+            "incoming": 7,
+            "seal": "failure",
+            "exit_code": 7,
+            "saved_exit_code": 7
+          }
+        ],
+        "successful_manifests_verified": true,
+        "failed_partial_manifests_removed": true,
+        "bash_syntax_exit_code": 0,
+        "git_diff_check_exit_code": 0,
+        "existing_tags_and_index_unchanged": true
+      },
+      "provenance": "Independent reviewer reported these checks; separate from the primary executor's retained minimal-check records."
+    },
+    "final_whitespace_check": {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  }
+}

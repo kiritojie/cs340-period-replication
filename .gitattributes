@@ -6,7 +6,6 @@ scripts/crosshost_preflight.sh text eol=lf
 scripts/crosshost_build_reorder3.sh text eol=lf
 scripts/crosshost_run_reorder3.sh text eol=lf
 docs/results/table1-cve/** -text
-docs/results/table1-cve/** -text
 scripts/cve_run.sh text eol=lf
 scripts/cve_run_rep.sh text eol=lf
 scripts/cve_build_all.sh text eol=lf
@@ -81,3 +80,6 @@ README.md text eol=lf
 # Raw checksummed experiment directories above remain -text.
 docs/results/table2-comparison/** text eol=lf
 patches/period-sched-deadline-failfast.patch text eol=lf
+
+# Preserve the independently verified December 2 evidence bytes.
+docs/results/readme-e2e-verification/** -text
