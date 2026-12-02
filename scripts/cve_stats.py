@@ -1,9 +1,22 @@
 #!/usr/bin/env python3
 """Table 1 (CVE) 统计：只纳入完全干净的轮次，报中位数/极值，并核对论文判据。"""
+import argparse
 import glob, os, re, statistics, subprocess, tempfile, tarfile, io
 from collections import Counter
 
-EV = "/lab/evidence"
+parser = argparse.ArgumentParser(
+    description="Summarize complete Table 1 depth-5 evidence batches."
+)
+parser.add_argument(
+    "--evidence-root",
+    default=os.environ.get("PERIOD_CVE_EVIDENCE_ROOT", "/lab/evidence"),
+    help="Directory containing cve-runs-d5-* and cve-rep-d5-* batches "
+         "(default: PERIOD_CVE_EVIDENCE_ROOT or /lab/evidence).",
+)
+args = parser.parse_args()
+EV = os.path.abspath(os.path.expanduser(args.evidence_root))
+if not os.path.isdir(EV):
+    parser.error("Evidence directory does not exist: {}".format(EV))
 PROGS = ["CVE-2009-3547", "CVE-2011-2183", "CVE-2013-1792", "CVE-2015-7550",
          "CVE-2016-1972", "CVE-2016-1973", "CVE-2016-7911", "CVE-2016-9806",
          "CVE-2017-15265", "CVE-2017-6346"]
@@ -12,7 +25,7 @@ ANSI = re.compile(rb"\x1b\[[0-9;]*m")
 
 def batches():
     out = []
-    for d in sorted(glob.glob(f"{EV}/cve-runs-d5-*") + glob.glob(f"{EV}/cve-rep-d5-*")):
+    for d in sorted(glob.glob(f"{glob.escape(EV)}/cve-runs-d5-*") + glob.glob(f"{glob.escape(EV)}/cve-rep-d5-*")):
         runs = {p: os.path.join(d, f"{p}-depth5") for p in PROGS}
         clean = True
         for p, r in runs.items():
@@ -76,6 +89,8 @@ def fmt(vals):
 
 
 bs = batches()
+if not bs:
+    parser.error("No complete depth-5 batches found under: {}".format(EV))
 print(f"纳入统计的干净轮次: {len(bs)}")
 for b in bs:
     print("   ", os.path.basename(b))
