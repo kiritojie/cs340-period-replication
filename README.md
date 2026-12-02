@@ -120,6 +120,23 @@ python3.12 -B -m unittest discover -s tests
 python3.12 -B -m unittest discover -s orchestration/tests
 ```
 
+### Recalculate archived Table 1 statistics
+
+Use the directory containing the extracted `cve-runs-d5-*` and
+`cve-rep-d5-*` batch directories:
+
+```bash
+python3 scripts/cve_stats.py --evidence-root "/path/to/extracted-evidence"
+```
+
+The directory must contain the original per-program logs, summary footers,
+exit codes and `raw-output.tar.gz` records. See the
+[Table 1 evidence map](docs/table1-cve-reproduction.md#6-verification).
+The input directory can also be set with `PERIOD_CVE_EVIDENCE_ROOT`;
+`--evidence-root` takes precedence. Existing container usage defaults to
+`/lab/evidence`. Missing directories or zero complete batches produce a clear
+error. This command recalculates statistics from archived records.
+
 ## Expected Outputs and Runtimes
 
 | Operation | Expected output | Recorded runtime |
@@ -220,7 +237,7 @@ patches to apply.
 | --- | --- |
 | **1240011062 叶浩铭 (Haoming Ye)** | Initialization, algorithm/source analysis, collection scripts; original three-run reorder_3; ABI correction/common driver, A1/B regression, formal 24-round RQ1, evidence recovery and [report](docs/table2-rq1-finalization-20261125/FINAL_REPORT.md) |
 | **1240010243 查舒翔 (Shuxiang Zha)** | Independent cross-host build, ten CVEs × ten runs, worker syscalls, 40-run scaling, affinity forensics, fail-fast patch/seven configurations, 36-run WSL2 extension including December 2 supplement, and [clean-container verification](docs/results/readme-e2e-verification/README.md) |
-| **1240011385 李志杰 (Zhijie Li)** | Homepage/evidence navigation, independent doubleFree log statistics, 40-run data verification and [English comparison/visualization](docs/results/table2-comparison/table2-paper-vs-ours.md) |
+| **1240011385 李志杰 (Zhijie Li)** | Homepage/evidence navigation, independent doubleFree log statistics, 40-run data verification and [English comparison/visualization](docs/results/table2-comparison/table2-paper-vs-ours.md); configurable [Table 1 evidence input](scripts/cve_stats.py), usage guidance and release-status documentation |
 | **1240010368 罗韬 (Tao Luo)** | doubleFree environment setup, exploration/ASan replay and [rerun evidence package](docs/week2-doublefree.md) |
 
 Authorship and dates are preserved in Git history. AI assistance in this final
@@ -230,15 +247,18 @@ the team's full contribution and AI usage statements.
 
 ## Version Information
 
-The v1.2 delivery changes build on organization commit
-`d20125f7faf657161ad2f70b91f36263f8b3e2a0` (December 2, 2026). The independent
+The published [v1.2 release](https://github.com/kiritojie/cs340-period-replication/releases/tag/v1.2)
+identifies delivery commit
+[`344865766b154948467eb6f562005189bfb86315`](https://github.com/kiritojie/cs340-period-replication/commit/344865766b154948467eb6f562005189bfb86315)
+(December 2, 2026). It builds on organization commit
+`d20125f7faf657161ad2f70b91f36263f8b3e2a0` and includes the historical archive
+migration and evidence navigation. The independent
 [Table 2 RQ1 Historical Evidence release](https://github.com/kiritojie/cs340-period-replication/releases/tag/evidence-rq1-20261125)
-preserves the unchanged archive; it is separate from the final version release.
-Previously completed benchmark verification and the December 2 WSL2 supplement
-are retained, without a new benchmark run for migration. Existing `v1.0` and
-`v1.1` tags remain at their original commits. After owner review, Commit and Push,
-the annotated `v1.2` tag and **PERIOD Replication v1.2 — Final Delivery** release
-must identify that final uploaded commit; they are not created by this migration.
-Third-party review concluded **PASS WITH LIMITATIONS**. See the
-[submission record](docs/table2-rq1-finalization-20261125/SUBMISSION.md#v12-final-release-after-manual-commit-and-push)
-for the release handoff and remaining course requirements.
+preserves the original archive and its checksum.
+
+Subsequent maintenance on `main` adds configurable Table 1 evidence paths and
+updates usage and publication status. The [submission record](docs/table2-rq1-finalization-20261125/SUBMISSION.md#v12-final-release-after-manual-commit-and-push)
+documents the delivery procedure and preserved limitations. Existing `v1.0`
+and `v1.1` identify earlier snapshots; aligning the course's final `v1.0`
+requirement with the final submission remains pending.
+
