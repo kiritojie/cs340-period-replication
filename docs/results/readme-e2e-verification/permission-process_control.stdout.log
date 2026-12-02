@@ -1,0 +1,49 @@
+{
+  "descendant_cleanup": {
+    "no_remaining_processes": true,
+    "passed": true,
+    "pid": 34,
+    "signal": 9,
+    "wait_status": 9
+  },
+  "environment_preserved": true,
+  "euid": 0,
+  "exited_leader_cleanup": {
+    "descendant": 36,
+    "leader_returncode": 0,
+    "passed": true
+  },
+  "outer_watchdog_supervisor_cleanup": {
+    "cleanup_completed": true,
+    "descendant": 42,
+    "descendant_reaped": true,
+    "leader": 41,
+    "leader_returncode": -9,
+    "passed": true,
+    "reaped_descendants": [
+      {
+        "pid": 42,
+        "wait_status": 9
+      }
+    ],
+    "signal": 15,
+    "status": "PASS",
+    "stderr": "",
+    "subreaper_before": 0,
+    "subreaper_restored": true,
+    "timeout_exit_code": 124
+  },
+  "status": "PASS",
+  "term": {
+    "passed": true,
+    "pid": 32,
+    "returncode": -15
+  },
+  "timeout_kill": {
+    "group_signaled": true,
+    "passed": true,
+    "pid": 33,
+    "returncode": -9,
+    "timeout_observed": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "before": {
+    "errno": 0,
+    "error": null,
+    "return": 0
+  },
+  "child_exit_code": 0,
+  "euid": 0,
+  "exit_code": 0,
+  "identity": {
+    "capabilities": {
+      "CapAmb": 0,
+      "CapBnd": 8388608,
+      "CapEff": 8388608,
+      "CapInh": 0,
+      "CapPrm": 8388608
+    },
+    "effective_capabilities": [
+      "SYS_NICE"
+    ],
+    "egid": 0,
+    "euid": 0,
+    "gid": 0,
+    "no_new_privileges": 1,
+    "status_fields": {
+      "CapAmb": "0000000000000000",
+      "CapBnd": "0000000000800000",
+      "CapEff": "0000000000800000",
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000800000",
+      "Gid": "0\t0\t0\t0",
+      "NoNewPrivs": "1",
+      "Seccomp": "2",
+      "Seccomp_filters": "2",
+      "Uid": "0\t0\t0\t0"
+    },
+    "uid": 0
+  },
+  "original": {
+    "deadline": 0,
+    "flags": 0,
+    "nice": 0,
+    "period": 0,
+    "policy": 0,
+    "priority": 0,
+    "runtime": 2800000,
+    "size": 48
+  },
+  "readback": {
+    "deadline": 20000000,
+    "flags": 0,
+    "nice": 0,
+    "period": 20000000,
+    "policy": 6,
+    "priority": 0,
+    "runtime": 10000000,
+    "size": 48
+  },
+  "requested": {
+    "deadline": 20000000,
+    "flags": 0,
+    "nice": 0,
+    "period": 20000000,
+    "policy": 6,
+    "priority": 0,
+    "runtime": 10000000,
+    "size": 48
+  },
+  "restore": {
+    "errno": 0,
+    "error": null,
+    "return": 0
+  },
+  "restored_scheduler": 0,
+  "sched_getattr": {
+    "errno": 0,
+    "error": null,
+    "return": 0
+  },
+  "sched_getscheduler": 6,
+  "sched_setattr": {
+    "errno": 0,
+    "error": null,
+    "return": 0
+  },
+  "status": "PASS",
+  "stderr": "",
+  "stdout": "{\n  \"affinity\": [\n    0,\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7\n  ],\n  \"before\": {\n    \"errno\": 0,\n    \"error\": null,\n    \"return\": 0\n  },\n  \"euid\": 0,\n  \"identity\": {\n    \"capabilities\": {\n      \"CapAmb\": 0,\n      \"CapBnd\": 8388608,\n      \"CapEff\": 8388608,\n      \"CapInh\": 0,\n      \"CapPrm\": 8388608\n    },\n    \"effective_capabilities\": [\n      \"SYS_NICE\"\n    ],\n    \"egid\": 0,\n    \"euid\": 0,\n    \"gid\": 0,\n    \"no_new_privileges\": 1,\n    \"status_fields\": {\n      \"CapAmb\": \"0000000000000000\",\n      \"CapBnd\": \"0000000000800000\",\n      \"CapEff\": \"0000000000800000\",\n      \"CapInh\": \"0000000000000000\",\n      \"CapPrm\": \"0000000000800000\",\n      \"Gid\": \"0\\t0\\t0\\t0\",\n      \"NoNewPrivs\": \"1\",\n      \"Seccomp\": \"2\",\n      \"Seccomp_filters\": \"2\",\n      \"Uid\": \"0\\t0\\t0\\t0\"\n    },\n    \"uid\": 0\n  },\n  \"original\": {\n    \"deadline\": 0,\n    \"flags\": 0,\n    \"nice\": 0,\n    \"period\": 0,\n    \"policy\": 0,\n    \"priority\": 0,\n    \"runtime\": 2800000,\n    \"size\": 48\n  },\n  \"readback\": {\n    \"deadline\": 20000000,\n    \"flags\": 0,\n    \"nice\": 0,\n    \"period\": 20000000,\n    \"policy\": 6,\n    \"priority\": 0,\n    \"runtime\": 10000000,\n    \"size\": 48\n  },\n  \"requested\": {\n    \"deadline\": 20000000,\n    \"flags\": 0,\n    \"nice\": 0,\n    \"period\": 20000000,\n    \"policy\": 6,\n    \"priority\": 0,\n    \"runtime\": 10000000,\n    \"size\": 48\n  },\n  \"restore\": {\n    \"errno\": 0,\n    \"error\": null,\n    \"return\": 0\n  },\n  \"restored_scheduler\": 0,\n  \"sched_getattr\": {\n    \"errno\": 0,\n    \"error\": null,\n    \"return\": 0\n  },\n  \"sched_getscheduler\": 6,\n  \"sched_setattr\": {\n    \"errno\": 0,\n    \"error\": null,\n    \"return\": 0\n  },\n  \"status\": \"PASS\",\n  \"yield_returned\": true\n}\n",
+  "yield_returned": true
+}

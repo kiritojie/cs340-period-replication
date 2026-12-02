@@ -82,19 +82,40 @@ cs340-period-replication/
 │   ├── patch_ab_verify.sh                 # 补丁 8 核 5+5 轮干净交替 A/B 验证
 │   ├── patch_matrix_verify.sh             # 补丁全 7 档（reorder_5 + reorder_10）矩阵验证
 │   ├── extension_wsl_cores.sh / .ps1      # Extension Part 2 WSL2 真实 root domain 核数对照
-│   └── extension_wsl_significance.py      # 零依赖精确双侧 Mann–Whitney U + Cliff's delta
+│   ├── extension_wsl_significance.py      # 零依赖精确双侧 Mann–Whitney U + Cliff's delta
+│   └── verify_readme_rq1_e2e.sh           # 干净最小权限容器端到端 README / RQ1 一键验证
 ├── docs/                                  # 阶段报告、源码分析与审计归档
 │   ├── table1-cve-reproduction.md         # Table 1 (RQ2) 10 CVE × 10 轮报告
 │   ├── table2-segment1-reorder.md         # Table 2 第一段 40 次零方差复现报告
 │   ├── table2-rq1-finalization-20261125/  # Table 2 RQ1 Parallel vs. Serial 24 轮最终报告
 │   ├── worker-thread-syscall-evidence.md  # strace -f 工作线程调度取证报告
 │   └── results/                           # 全量原始日志、TSV、trace 与 SHA256SUMS
+│       ├── readme-e2e-verification/       # 干净容器 README 端到端验证日志（Parallel + Serial）
 │       ├── extension-cpu-affinity-merged/ # Extension Part 1 32 轮汇总 + trace + 补丁验证
 │       └── extension-wsl-cores/           # Extension Part 2 24+6+6 轮真实核数汇总、逆序复核与 R10 补采
 ├── config/ & orchestration/ & tests/      # Table 2 RQ1 协议配置、编排与单元测试
 ```
 
 ## 复现入口
+
+### 快速端到端复现（任意 x86_64 Linux / WSL2 + Docker，零本机路径依赖）
+
+在干净的 x86_64 Linux/WSL2 宿主机上克隆本仓库后，直接拉取官方镜像并在**最小权限容器**（仅授予 `SYS_NICE` + `no-new-privileges`，无需 `--privileged`）内从零构建并运行 Table 2 RQ1 主实验（`CS.reorder_3_bad` 的 Parallel vs. Serial 统一驱动对照，全流程约 5 秒）：
+
+```bash
+git clone https://github.com/kiritojie/cs340-period-replication.git
+cd cs340-period-replication
+docker pull wcventure/period:stable
+docker run --rm \
+  --cap-drop=ALL --cap-add=SYS_NICE --security-opt=no-new-privileges:true \
+  -v "$(pwd):/repo" \
+  wcventure/period:stable \
+  bash /repo/scripts/verify_readme_rq1_e2e.sh
+```
+
+该流程已在第二台独立机器（8 核 WSL2 + Docker Desktop，脱离原 32 核 Podman 容器）实测跑通：`permission-proof` 与 `runtime-dwarf` ABI 门禁全部 `PASS`，重建二进制与冻结产物 SHA-256 逐字节全等，Parallel 精确命中 `6 / 27 / 6`、Serial 精确命中 `10 / 30 / 10`（0 超时）。[端到端验证报告与原始日志](docs/results/readme-e2e-verification/README.md) · [脚本](scripts/verify_readme_rq1_e2e.sh)
+
+### 分模块复现与离线核对
 
 1. 核对已验证的 x86_64 Linux 路线。[环境检查](#环境检查) · [首次运行环境记录](docs/results/environment.txt)
 2. 从项目 Release 获取固定镜像归档 `PERIOD-amd64.oci.tar`。第二周重跑包收录镜像身份、阶段日志、原始错误调度和采集脚本。[镜像发布页](https://github.com/kiritojie/cs340-period-replication/releases/tag/doublefree-evidence-20261115) · [重跑证据包](docs/results/PERIOD_doubleFree_rerun_evidence-verified.zip)
@@ -185,6 +206,7 @@ mkdir -p docs/results
 | 2026-11-25 | 完成 Table 2 RQ1 24 轮 Parallel/Serial 正式对照与最终英文报告（[最终报告](docs/table2-rq1-finalization-20261125/FINAL_REPORT.md)）及英文 Paper vs. Ours 制图（[对照表与图](docs/results/table2-comparison/table2-paper-vs-ours.md)）。 |
 | 2026-11-25 | 完成 Extension 源码/汇编级 `SIGSEGV (0x18)` 定位与 2 文件最小 fail-fast 补丁（[补丁说明](patches/README.md)），补齐全 7 档实测矩阵（`reorder_5` 1/2/4/8 核 + `reorder_10` 1/4/8 核，含 5+5 轮干净 A/B 零回归）；并完成 30 轮 `.wslconfig` 真实 root domain 核数对照（2/4/8 核 + 2→8 逆序复核）与精确双侧 Mann–Whitney U 检验（`reorder_5` $p=0.00575$，[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md)）。 |
 | 2026-12-02 | 补采 WSL2 真实核数对照 `reorder_10_bad` R4–R5（2/4/8 核各补 2 轮，共 6 轮，使三档均达 $n=5$），突破原 $n=3$ 精确检验下界：4 核与 8 核均值完全持平（`89.60` vs. `89.60`），2 核（`78.80 ± 3.35`）与 4/8 核零重叠，**精确双侧 Mann–Whitney U 达 $p=0.007937 < 0.01$（$U=0, \delta=-1.00$）**，双基准均通过 $p<0.01$ 显著性验证；同步修复 `extension_wsl_cores_driver.ps1` 的 `Wait-DockerReady` 轮询兼容问题，清理已合并旧分支 `feat/extension-cpu-affinity`、补齐 `.gitignore` 忽略本地答辩草稿，并发布里程碑标签 **`v1.1`**（原 `v1.0` 保留于补采前快照）。[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md) |
+| 2026-12-02 | 补齐根 `README.md` 零本机路径依赖的干净容器端到端复现命令（`verify_readme_rq1_e2e.sh`，最小权限 `--cap-drop=ALL --cap-add=SYS_NICE --security-opt=no-new-privileges:true`），并在独立 8 核 Docker 宿主机上跑通 `CS.reorder_3_bad` 从零构建、权限/ABI 门禁与 RQ1 统一驱动 Parallel（`6/27/6`）及 Serial（`10/30/10`）对照，归档完整命令、日志与 `SHA256SUMS`。[端到端验证报告](docs/results/readme-e2e-verification/README.md) |
 
 ## 组员分工与贡献
 

@@ -1,0 +1,11 @@
+utc_started        : 2026-12-02T13:54:56Z
+uname              : Linux 3df3f7b41061 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+arch               : x86_64
+nproc              : 8
+default_affinity   : 0-7
+deadline_probe_rc  : 0
+period_root        : /workdir/PERIOD
+period_git_head    : b6f72a7b06d01ffa7114b640312873ec2578a5ea
+clang_version      : clang version 10.0.0 
+python3_version    : Python 3.6.9
+runtime_object=/workdir/PERIOD/tool/staticAnalysis/DBDS-INSTRU/DBDSFunction.o

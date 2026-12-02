@@ -1,0 +1,3 @@
+program	scheduler	rc	schedules	error_interleavings	timeouts	first_error	wall_s	binary_sha256
+reorder_3_bad	parallel	0	0027	6	0	6	1.836	ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9
+reorder_3_bad	serial	0	0030	10	0	10	1.861	ed2d13809b87a00eaaba76ac0f1faf4871a489a0960993e5963dc89b4bb13db9
