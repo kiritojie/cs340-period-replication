@@ -17,7 +17,7 @@ Cheng Wen 等，*Controlled Concurrency Testing via Periodical Scheduling*，ICS
 | 第三周 · Table 1 CVE 基准复现 | 官方 `ConVul-CVE-Benchmarks` 全部 **10 个程序**从零构建并按论文口径（bug-depth 5、每次调用预算 10000 调度）跑满 **10 轮 / 100 次运行**，10/10 定位逐轮成立；含深度 3 负对照与轮次完整性判据。 | [Table 1 复现报告](docs/table1-cve-reproduction.md) · [证据清单](docs/results/table1-cve/SHA256SUMS) |
 | 第三周 · 工作线程调度取证 | 用 `strace -f` 补齐两份报告共同遗留的缺口：每个 PERIOD 工作线程恰好发起**一次** `sched_setattr(SCHED_DEADLINE)` 且返回 0（0/2/3 次随工作线程数变化）；同时**推翻两处源码层面预测**——runtime 不做 `sched_getattr` 回读，且 `sched_attr` 参数来自 dry-run 校准而非源码默认值。 | [取证报告](docs/worker-thread-syscall-evidence.md) · [证据清单](docs/results/worker-syscall-evidence/SHA256SUMS) |
 | 第四周 · Table 2 分段复现（第一段） | 按 `CS.reorder` 线程缩放行做首个可控分段：3/4/5/10 线程四档各跑满论文口径 **10 轮**（40 次运行，全部退出码 0、超时 0），**四个调度数 27 / 100 / 225 / 2350 在 40 次运行中逐次精确命中，零方差**；单轮约 55 秒、全段 12.6 分钟。`reorder_3` 二进制与跨机器复现记录逐字节相同。 | [第一段报告](docs/table2-segment1-reorder.md) · [证据清单](docs/results/table2-reorder-schedules/SHA256SUMS) |
-| 第四周 · Extension 单变量扩展实验 | 在本实验环境（WSL2 8 逻辑核 + `wcventure/period:stable` + `-y -d 3`）下分两部分完成 62 轮主实验 + 32 轮补丁验证：① 仅改变 `taskset` 亲和性（1/2/4/8 核，32 轮修复前分析），观察到真子集掩码触发 `sched_setattr(SCHED_DEADLINE) = -1 EPERM` → `SIGSEGV (0x18)`（0.93 调度/秒、驱动 `rc=0` 报 0 错误的 100% 静默假阴性），并给出 2 文件 fail-fast 补丁，**全 7 档实测覆盖 `reorder_5`（1/2/4/8 核）与 `reorder_10`（1/4/8 核）**：所有真子集掩码均在 `0.17–0.75 s` 内以 `rc=2` 快速失败，8 核完整掩码零回归；② 改用 `.wslconfig` 真实 root domain 核数（2/4/8 核，24 轮主扫描 + 6 轮 2→8 逆序复核），观察到 4 核与 8 核基本持平、2 核出现错误检出率下降与波动放大（`reorder_5` 精确双侧 Mann–Whitney $p=0.00575$）。 | [亲和性汇总](docs/results/extension-cpu-affinity-merged/stats-summary.md) · [真实核数对照](docs/results/extension-wsl-cores/stats-summary.md) · [最小补丁](patches/period-sched-deadline-failfast.patch) |
+| 第四周 · Extension 单变量扩展实验 | 在本实验环境（WSL2 8 逻辑核 + `wcventure/period:stable` + `-y -d 3`）下分两部分完成 68 轮主实验 + 32 轮补丁验证：① 仅改变 `taskset` 亲和性（1/2/4/8 核，32 轮修复前分析），观察到真子集掩码触发 `sched_setattr(SCHED_DEADLINE) = -1 EPERM` → `SIGSEGV (0x18)`（0.93 调度/秒、驱动 `rc=0` 报 0 错误的 100% 静默假阴性），并给出 2 文件 fail-fast 补丁，**全 7 档实测覆盖 `reorder_5`（1/2/4/8 核）与 `reorder_10`（1/4/8 核）**：所有真子集掩码均在 `0.17–0.75 s` 内以 `rc=2` 快速失败，8 核完整掩码零回归；② 改用 `.wslconfig` 真实 root domain 核数（2/4/8 核，24 轮主扫描 + 6 轮 `reorder_5` 2→8 逆序复核 + 6 轮 `reorder_10` R4–R5 补采，共 36 轮），观察到 4 核与 8 核基本持平、2 核出现错误检出率下降与波动放大，**双基准均达精确双侧 Mann–Whitney $p < 0.01$**（`reorder_5` $p=0.00575, \delta=-0.75$；`reorder_10` $p=0.00794, \delta=-1.00$）。 | [亲和性汇总](docs/results/extension-cpu-affinity-merged/stats-summary.md) · [真实核数对照](docs/results/extension-wsl-cores/stats-summary.md) · [最小补丁](patches/period-sched-deadline-failfast.patch) |
 
 <a id="table-2-paper-vs-ours"></a>
 
@@ -35,7 +35,7 @@ Cheng Wen 等，*Controlled Concurrency Testing via Periodical Scheduling*，ICS
 | Table 1 `ConVul-CVE`（10 程序） | 10 轮 = 100 次（`-d 5`，预算 10000） | 定位 10/10；发现 15 bugs | 10/10 逐轮定位；ASan 类别和中位数 **15**（13–15） | 含 `-d 3` 负对照与静默中止门禁；15 为代理口径 |
 | OS 机制取证 `strace -f` | 3 场景（Dry-run / `df` / `reorder_3`） | 工作线程启用 `SCHED_DEADLINE` | `sched_setattr` 0 / 2 / 3 次全返回 0 | 推翻两处源码静态预测（0 次 `sched_getattr`；动态校准参数） |
 | Extension CPU 亲和性实验 | 1/2/4/8 核 × `reorder_5/10`（32 轮） | 论文仅要求“多核”（未量化亲和性约束） | 真子集（1/2/4 核）`reorder_5` 耗时 **240–243 s、0 错误**；完整 root domain（8 核）**17.44 s、20 错误** | `strace` 证实真子集掩码 `EPERM → SIGSEGV` 引发 100% 静默假阴性 |
-| Extension 真实核数对照（`.wslconfig`） | 2/4/8 核完整 root domain × `reorder_5/10`（24 轮） | 论文未量化核数对检出率与耗时的影响 | **4 核与 8 核持平**（`reorder_5` 20 vs 20；`reorder_10` 89.67 vs 90.00）；**2 核退化**（`reorder_5` 16.40±2.79；`reorder_10` 79.33±4.16、耗时 2.3×） | 无 `taskset` 干扰下剥离真实超订效应；反证 4 核 `taskset` 失效 100% 来自 root domain 约束 |
+| Extension 真实核数对照（`.wslconfig`） | 2/4/8 核完整 root domain × `reorder_5/10`（24+6+6=36 轮） | 论文未量化核数对检出率与耗时的影响 | **4 核与 8 核持平**（`reorder_5` 20 vs 20；`reorder_10` 5 轮均 89.60 vs 89.60）；**2 核显著退化**（`reorder_5` $p=0.00575$；`reorder_10` 5 轮 78.80±3.35，$p=0.00794$、$\delta=-1.0$） | 无 `taskset` 干扰下剥离真实超订效应；双基准均达 $p<0.01$，反证 4 核 `taskset` 失效 100% 来自 root domain 约束 |
 
 - **第二周 `doubleFree` 工具验收。** 首次运行和重跑各探索 6 次调度，均在第 3 次首次触发重复释放。每轮有 4 次调度触发同一缺陷，超时 0 次。回放时 AddressSanitizer 再次检测到 `double-free`。[运行和回放记录](docs/week2-doublefree.md) · [独立统计核对](docs/results/doublefree-log-check-2026-11-19.md)
 - **第三周 `CS.reorder_3_bad` 正式基准。** 每轮共探索 27 次调度，第 6 次首次触发断言失败，其中 6 次触发断言失败，超时 0 次。前三项计数逐轮与论文 Table 2 的 PERIOD 结果一致。[逐轮数据与论文对照](docs/week3-independent-reproduction.md#5-experimental-results)
@@ -90,7 +90,7 @@ cs340-period-replication/
 │   ├── worker-thread-syscall-evidence.md  # strace -f 工作线程调度取证报告
 │   └── results/                           # 全量原始日志、TSV、trace 与 SHA256SUMS
 │       ├── extension-cpu-affinity-merged/ # Extension Part 1 32 轮汇总 + trace + 补丁验证
-│       └── extension-wsl-cores/           # Extension Part 2 24+6 轮真实核数汇总与逆序复核
+│       └── extension-wsl-cores/           # Extension Part 2 24+6+6 轮真实核数汇总、逆序复核与 R10 补采
 ├── config/ & orchestration/ & tests/      # Table 2 RQ1 协议配置、编排与单元测试
 ```
 
@@ -109,9 +109,10 @@ cs340-period-replication/
 python3 scripts/extension_cpu_merge.py
 python3 scripts/extension_cpu_stats.py docs/results/extension-cpu-affinity-merged/rounds-summary.tsv
 
-# 2. 复现 WSL2 真实核数对照统计表（24 轮主扫描 + 6 轮 2->8 逆序复核）
+# 2. 复现 WSL2 真实核数对照统计表（24 轮主扫描 + 6 轮 2->8 逆序复核 + 6 轮 R10 补采）
 python3 scripts/extension_cpu_stats.py docs/results/extension-wsl-cores/rounds-summary.tsv
 python3 scripts/extension_cpu_stats.py docs/results/extension-wsl-cores/order-check/rounds-summary.tsv
+python3 scripts/extension_cpu_stats.py docs/results/extension-wsl-cores/r10-supplement/rounds-summary.tsv
 
 # 3. 复现精确双侧 Mann-Whitney U 检验与 Cliff's delta（纯标准库，无第三方依赖）
 python3 scripts/extension_wsl_significance.py docs/results/extension-wsl-cores
@@ -183,13 +184,14 @@ mkdir -p docs/results
 | 2026-11-24 | 合并 `feat/extension-cpu-affinity` 分支至 `main`：完成 CPU 亲和性单变量 Extension 实验（1/2/4/8 核共 32 轮）及 `strace` 根因取证（真子集掩码 `EPERM → SIGSEGV` 引发 100% 静默假阴性）。[Extension 汇总报告](docs/results/extension-cpu-affinity-merged/stats-summary.md) |
 | 2026-11-25 | 完成 Table 2 RQ1 24 轮 Parallel/Serial 正式对照与最终英文报告（[最终报告](docs/table2-rq1-finalization-20261125/FINAL_REPORT.md)）及英文 Paper vs. Ours 制图（[对照表与图](docs/results/table2-comparison/table2-paper-vs-ours.md)）。 |
 | 2026-11-25 | 完成 Extension 源码/汇编级 `SIGSEGV (0x18)` 定位与 2 文件最小 fail-fast 补丁（[补丁说明](patches/README.md)），补齐全 7 档实测矩阵（`reorder_5` 1/2/4/8 核 + `reorder_10` 1/4/8 核，含 5+5 轮干净 A/B 零回归）；并完成 30 轮 `.wslconfig` 真实 root domain 核数对照（2/4/8 核 + 2→8 逆序复核）与精确双侧 Mann–Whitney U 检验（`reorder_5` $p=0.00575$，[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md)）。 |
+| 2026-12-02 | 补采 WSL2 真实核数对照 `reorder_10_bad` R4–R5（2/4/8 核各补 2 轮，共 6 轮，使三档均达 $n=5$），突破原 $n=3$ 精确检验下界：4 核与 8 核均值完全持平（`89.60` vs. `89.60`），2 核（`78.80 ± 3.35`）与 4/8 核零重叠，**精确双侧 Mann–Whitney U 达 $p=0.007937 < 0.01$（$U=0, \delta=-1.00$）**，双基准均通过 $p<0.01$ 显著性验证；同步修复 `extension_wsl_cores_driver.ps1` 的 `Wait-DockerReady` 轮询兼容问题。[真实核数报告](docs/results/extension-wsl-cores/stats-summary.md) |
 
 ## 组员分工与贡献
 
 | 学号 | 成员 | 主要贡献与代表记录 |
 | --- | --- | --- |
 | `1240011062` | 叶浩铭 | 仓库初始化、第一周算法与源码分析、第二周文档与采集脚本完善、第三周 `CS.reorder_3_bad` 本地三轮正式复现（[第三周报告](docs/week3-independent-reproduction.md)）；完成 ABI 差异审计与统一驱动适配、A1/B 回归、Table 2 — RQ1 四档 Parallel/Serial 24 轮正式对照、reorder_5 原始证据恢复及最终审计报告（[最终报告](docs/table2-rq1-finalization-20261125/FINAL_REPORT.md)） |
-| `1240010243` | 查舒翔 | 跨宿主机独立重建复现、Table 1 全部 10 个 CVE 十轮复现与负对照、`strace -f` 工作线程 `SCHED_DEADLINE` 系统调用取证、Table 2 `CS.reorder` 四档线程缩放十轮复现、Extension CPU 亲和性实验（32 轮）与 `EPERM → SIGSEGV (0x18)` 源码/汇编级取证、2 文件最小 fail-fast 补丁与全 7 档实测验证、WSL2 真实 root domain 核数对照（30 轮）与精确 Mann–Whitney U 检验（[跨机器报告](docs/week3-cross-host-reorder3.md) · [Table 1 报告](docs/table1-cve-reproduction.md) · [取证报告](docs/worker-thread-syscall-evidence.md) · [Table 2 第一段](docs/table2-segment1-reorder.md) · [亲和性汇总](docs/results/extension-cpu-affinity-merged/stats-summary.md) · [最小补丁](patches/README.md) · [真实核数报告](docs/results/extension-wsl-cores/stats-summary.md)） |
+| `1240010243` | 查舒翔 | 跨宿主机独立重建复现、Table 1 全部 10 个 CVE 十轮复现与负对照、`strace -f` 工作线程 `SCHED_DEADLINE` 系统调用取证、Table 2 `CS.reorder` 四档线程缩放十轮复现、Extension CPU 亲和性实验（32 轮）与 `EPERM → SIGSEGV (0x18)` 源码/汇编级取证、2 文件最小 fail-fast 补丁与全 7 档实测验证、WSL2 真实 root domain 核数对照（36 轮）与双基准精确 Mann–Whitney U 检验（[跨机器报告](docs/week3-cross-host-reorder3.md) · [Table 1 报告](docs/table1-cve-reproduction.md) · [取证报告](docs/worker-thread-syscall-evidence.md) · [Table 2 第一段](docs/table2-segment1-reorder.md) · [亲和性汇总](docs/results/extension-cpu-affinity-merged/stats-summary.md) · [最小补丁](patches/README.md) · [真实核数报告](docs/results/extension-wsl-cores/stats-summary.md)） |
 | `1240011385` | 李志杰 | 项目首页与证据导航整理、`doubleFree` 日志提取与独立统计核对工作流（[日志统计文档](docs/log-statistics.md) · [独立统计核对](docs/results/doublefree-log-check-2026-11-19.md)）；复核 Table 2 四档的 40 轮归档记录与论文原表，计算均值和样本标准差，制作英文 Paper vs. Ours 对照表和图（[Table 2 数据核对与制图](docs/results/table2-comparison/table2-paper-vs-ours.md)） |
 | `1240010368` | 罗韬 | 第二周 `doubleFree` 环境搭建、首次运行与 ASan 回放、重跑证据包归档（[第二周记录](docs/week2-doublefree.md)） |
 

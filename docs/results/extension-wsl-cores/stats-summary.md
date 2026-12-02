@@ -1,6 +1,6 @@
 # Extension 实验第二部分：WSL2 真实 Root-Domain 核数单变量对照（2 / 4 / 8 核）
 
-采集时间 2026-11-25 13:50–14:49（UTC+8），全部在同一宿主机、同一容器镜像（`wcventure/period:stable`）与同一上游 PERIOD（`b6f72a7`）下完成。
+采集时间：主扫描与逆序复核 2026-11-25 13:50–14:49（UTC+8）；`reorder_10_bad` R4–R5 补采 2026-12-02 20:52–21:10（UTC+8）。全部在同一宿主机、同一容器镜像（`wcventure/period:stable`）与同一上游 PERIOD（`b6f72a7`）下完成。
 
 ## 实验动机与设置
 
@@ -15,9 +15,10 @@
 | 自变量 | `.wslconfig` `processors=2 / 4 / 8`（每次切换后 `wsl --shutdown` 重启，容器内实测 `nproc` 与 `default_affinity` 分别为 `2 (0,1)`、`4 (0-3)`、`8 (0-7)`） |
 | 主扫描轮次 | `-y -d 3`；按 8→4→2 顺序，`reorder_5_bad` 每档 5 轮、`reorder_10_bad` 每档 3 轮，共 **24 轮**（全部 `deadline_probe_rc=0`、收紧门禁 `gate_pass=1`、0 `sched_setattr` 错误、0 超时） |
 | 逆序复核轮次 | 按 **2→8** 逆序补跑 `reorder_5_bad` 各 3 轮（共 6 轮，见 `order-check/rounds-summary.tsv`），用于排除 8→4→2 运行顺序/温度漂移混淆 |
-| 采集与统计脚本 | [scripts/extension_wsl_cores.sh](../../../scripts/extension_wsl_cores.sh) · [scripts/extension_wsl_cores_driver.ps1](../../../scripts/extension_wsl_cores_driver.ps1) · [scripts/extension_cpu_stats.py](../../../scripts/extension_cpu_stats.py) |
+| `reorder_10` 补采轮次 | 2026-12-02 按 **8→4→2** 顺序为 `reorder_10_bad` 各补跑 2 轮（R4–R5，共 6 轮，见 `r10-supplement/rounds-summary.tsv`），使 `reorder_10_bad` 每档达到 **5 轮**以突破 $n=3$ 精确检验下界（全部 `deadline_probe_rc=0`、`gate_pass=1`、0 `sched_setattr` 错误） |
+| 采集与统计脚本 | [scripts/extension_wsl_cores.sh](../../../scripts/extension_wsl_cores.sh) · [scripts/extension_wsl_cores_driver.ps1](../../../scripts/extension_wsl_cores_driver.ps1) · [scripts/extension_cpu_stats.py](../../../scripts/extension_cpu_stats.py) · [scripts/extension_wsl_significance.py](../../../scripts/extension_wsl_significance.py) |
 
-原始逐轮数据见 [rounds-summary.tsv](rounds-summary.tsv)（24 轮主扫描）与 [order-check/rounds-summary.tsv](order-check/rounds-summary.tsv)（6 轮逆序复核），均可直接用 `python3 scripts/extension_cpu_stats.py <tsv>` 复现统计值。
+原始逐轮数据见 [rounds-summary.tsv](rounds-summary.tsv)（24 轮主扫描）、[order-check/rounds-summary.tsv](order-check/rounds-summary.tsv)（6 轮逆序复核）与 [r10-supplement/rounds-summary.tsv](r10-supplement/rounds-summary.tsv)（6 轮 `reorder_10_bad` R4–R5 补采），均可直接用 `python3 scripts/extension_cpu_stats.py <tsv>` 与 `python3 scripts/extension_wsl_significance.py docs/results/extension-wsl-cores` 复现统计值。
 
 ## 主扫描结果（8 → 4 → 2）
 
@@ -46,6 +47,18 @@
 
 逆序复核在先跑 2 核、再切回 8 核时完整复现了相同分化（`14.67 ± 0.58` vs. `20.00 ± 0.00`，且 2 核 R1 的 dry-run `Runtime=7076 ns` 处于正常区间时错误数仍为 15），不支持将主扫描 8→4→2 的分化归因于运行顺序或宿主机热节流。
 
+## `reorder_10_bad` 补采（R4–R5，2026-12-02）与 5 轮合并汇总
+
+为突破主扫描 $n=3$ vs. $3$ 的精确检验下界（$2/\binom{6}{3}=0.10$），2026-12-02 在同一宿主机与容器下为 `reorder_10_bad` 每档补跑 2 轮（原始日志保留在 `r10-supplement/`，不覆盖原 R1–R3）：
+
+| 真实核数（完整 root domain） | 合并有效/总 | 逐轮错误数（R1–R3 / R4–R5） | 错误交错（Mean ± SD） | 错误中位数（范围） | 首次命中序号 | 超时 | 单轮耗时 s（Mean ± SD） |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **2 核（`0,1`）** | **5/5** | `78, 76, 84` / `80, 76` | **78.80 ± 3.35** | 78 (76–84) | 27 (×2) / 75, 82, 371 | 2（均在 R5） | **225.67 ± 33.40** |
+| **4 核（`0-3`）** | **5/5** | `89, 90, 90` / `90, 89` | **89.60 ± 0.55** | 90 (89–90) | **27** (5/5) | 0 | 102.96 ± 14.18 |
+| **8 核（`0-7`）** | **5/5** | `90, 90, 90` / `90, 88` | **89.60 ± 0.89** | 90 (88–90) | **27** (5/5) | 0 | 118.48 ± 45.72 |
+
+合并 5 轮后，4 核与 8 核的错误检出均值完全一致（`89.60` vs. `89.60`，首次命中 5/5 均为第 27 次），而 2 核全部 5 轮（`76–84`）与 4/8 核（`88–90`）**保持零重叠**，且 2 核 R5 出现 2 次单调度超时与首次命中推迟至第 371 次。
+
 ## 非参数显著性检验（精确双侧 Mann–Whitney U + Cliff's delta）
 
 使用纯标准库脚本 [scripts/extension_wsl_significance.py](../../../scripts/extension_wsl_significance.py) 对错误交错数执行精确秩和置换检验（精确处理大量平局值，无正态近似误差）：
@@ -55,9 +68,12 @@
 | `reorder_5_bad`：2 核 vs. 8 核（合并主扫描 + 逆序） | 8 vs. 8 | 8.0 | **0.005750** | **-0.750** | 显著差异（$p < 0.01$，大效应） |
 | `reorder_5_bad`：2 核（合并）vs. 4 核 | 8 vs. 5 | 5.0 | **0.021756** | **-0.750** | 显著差异（$p < 0.05$，大效应） |
 | `reorder_5_bad`：2 核 vs. 8 核（仅主扫描） | 5 vs. 5 | 5.0 | 0.126984 | -0.600 | 主扫描 R2=21 形成单点重叠，合并逆序复核后达 $p < 0.01$ |
-| `reorder_10_bad`：2 核 vs. 8 核 | 3 vs. 3 | 0.0 | 0.100000 | **-1.000** | 样本完全无重叠（$U=0$），但 $n=3$ vs. $3$ 精确双侧检验下界即为 $2/\binom{6}{3}=0.10$ |
-| `reorder_10_bad`：2 核 vs. 4 核 | 3 vs. 3 | 0.0 | 0.100000 | **-1.000** | 同上（样本完全无重叠，受 $n=3$ 检验效能所限） |
-| `reorder_10_bad`：4 核 vs. 8 核 | 3 vs. 3 | 3.0 | 1.000000 | -0.333 | 无可检出差异 |
+| `reorder_10_bad`：2 核 vs. 8 核（合并 R1–R5） | 5 vs. 5 | **0.0** | **0.007937** | **-1.000** | 显著差异（$p < 0.01$，零重叠大效应） |
+| `reorder_10_bad`：2 核 vs. 4 核（合并 R1–R5） | 5 vs. 5 | **0.0** | **0.007937** | **-1.000** | 显著差异（$p < 0.01$，零重叠大效应） |
+| `reorder_10_bad`：4 核 vs. 8 核（合并 R1–R5） | 5 vs. 5 | 11.0 | 1.000000 | -0.120 | 无可检出差异（均值均为 89.60） |
+| `reorder_10_bad`：2 核 vs. 8 核（仅主扫描） | 3 vs. 3 | 0.0 | 0.100000 | -1.000 | $n=3$ 精确下界为 $2/\binom{6}{3}=0.10$，补采至 $n=5$ 后达 $p < 0.01$ |
+| `reorder_10_bad`：2 核 vs. 4 核（仅主扫描） | 3 vs. 3 | 0.0 | 0.100000 | -1.000 | 同上 |
+| `reorder_10_bad`：4 核 vs. 8 核（仅主扫描） | 3 vs. 3 | 3.0 | 1.000000 | -0.333 | 无可检出差异 |
 
 ## 核心发现、机制假设与实验边界
 
@@ -68,13 +84,14 @@
    - **关于原因的谨慎表述（假设而非定论）**：在 `reorder_10_bad` 上，2 核的 dry-run `Runtime` 校准值从 4/8 核的 `1018–1428 ns` 膨胀至 `5180–12364 ns`，因此 `reorder_10_bad` 的耗时增加与错误减少可能同时受“dry-run 校准参数漂移”与“线程数远超核数时的并发竞争/节拍精度下降”共同影响（而在逆序复核的 2 核 `reorder_5_bad` R1 中，`Runtime=7076 ns` 正常但错误仍降至 15，提示核数本身确有独立贡献）。
    - **关于 `reorder_5_bad` 耗时反常现象**：在主扫描（`15.34 s`）和逆序复核（`15.04 s`）中，2 核 `reorder_5_bad` 的单轮耗时反而**略快于** 4 核（`18.39 s`）和 8 核（`16.58–18.03 s`），并未呈现“核数越少越慢”的单调关系。这可能与 2 核下 `reorder_5_bad` 的 dry-run `Runtime` 均值偏低（3808–5020 ns vs. 8 核 5970–9060 ns，对应更短的周期节拍）或部分错误交错未触发断言/清理路径有关，具体机理尚待进一步插桩验证。
 3. **实验局限性**：
-   - `reorder_10_bad` 每档仅跑 3 轮，尽管 2 核与 4/8 核样本完全无重叠（$U=0, \delta=-1.0$），但 $n=3$ vs. $3$ 的精确双侧 Mann–Whitney U 检验下界为 $p=0.10$（无法低于 $0.05$），故 `reorder_10_bad` 的结论仍属小样本受控观测（`reorder_5_bad` 合并后 $n=8$ vs. $8$ 已达 $p=0.00575$）；
+   - `reorder_10_bad` 的 R4–R5 补采与 R1–R3 主扫描分属两个日期批次（2026-11-25 与 2026-12-02），虽保持同一宿主机、容器镜像、上游代码与 8→4→2 顺序，但 8 核补采批次墙钟波动略大（R4=191.8 s / R5=134.1 s）；不过错误交错数在跨日期合并后仍与 2 核完全零重叠（$U=0, p=0.007937, \delta=-1.0$）；
    - WSL2 的 2 个 vCPU 无法指定绑定到两个独立物理核还是同一物理核的两个超线程（SMT），该拓扑变量在 WSL2 环境下不可控；
-   - 主扫描按 8→4→2 顺序执行，仅对 `reorder_5_bad` 做了 2→8 逆序复核，未对 `reorder_10_bad` 重复逆序扫描。
+   - 仅对 `reorder_5_bad` 做了 2→8 逆序复核，未对 `reorder_10_bad` 重复逆序扫描。
 
 ## 目录结构
 
 - `cores-2/`、`cores-4/`、`cores-8/`：主扫描各核数档位的 `exec-env.txt`、二进制构建日志与哈希、逐轮日志及分档 `rounds-summary.tsv`。
 - `order-check/`：2→8 逆序复核（`reorder_5_bad` 各 3 轮）的原始日志与 `rounds-summary.tsv`。
+- `r10-supplement/`：2026-12-02 `reorder_10_bad` 8/4/2 核各补 2 轮（R4–R5，共 6 轮）的原始日志与合并 `rounds-summary.tsv`。
 - `rounds-summary.tsv`：24 轮主扫描合并汇总表。
 - `SHA256SUMS`：本目录全量文件 SHA-256 校验清单。

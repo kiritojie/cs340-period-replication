@@ -1,0 +1,7 @@
+program	round	wsl_cores	cpu_mask	rc	gate_pass	schedules	error_interleavings	timeouts	first_error	dry_run_runtime	internal_time_s	external_wall_s
+reorder_10_bad	R4	2	0,1	0	1	2350	80	0	27	12499	230.956	231.151
+reorder_10_bad	R5	2	0,1	0	1	2350	76	2	371	6140	271.509	271.649
+reorder_10_bad	R4	4	0-3	0	1	2350	90	0	27	1678	124.761	125.082
+reorder_10_bad	R5	4	0-3	0	1	2350	89	0	27	1485	108.706	108.920
+reorder_10_bad	R4	8	0-7	0	1	2350	90	0	27	9500	191.548	191.812
+reorder_10_bad	R5	8	0-7	0	1	2350	88	0	27	1348	133.829	134.087

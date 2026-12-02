@@ -25,10 +25,10 @@ if ($hadOriginal) {
 }
 
 function Wait-DockerReady {
-    param([int]$TimeoutSec = 120)
+    param([int]$TimeoutSec = 180)
     $deadline = (Get-Date).AddSeconds($TimeoutSec)
     while ((Get-Date) -lt $deadline) {
-        docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
+        cmd /c "docker info --format {{.ServerVersion}} >nul 2>&1"
         if ($LASTEXITCODE -eq 0) { return }
         Start-Sleep -Seconds 3
     }

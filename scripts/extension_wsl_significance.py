@@ -74,6 +74,7 @@ def main():
     base = sys.argv[1] if len(sys.argv) > 1 else "docs/results/extension-wsl-cores"
     main_tsv = os.path.join(base, "rounds-summary.tsv")
     order_tsv = os.path.join(base, "order-check", "rounds-summary.tsv")
+    r10_supp_tsv = os.path.join(base, "r10-supplement", "rounds-summary.tsv")
 
     r5_2_main = load_errors(main_tsv, "reorder_5_bad", 2)
     r5_4_main = load_errors(main_tsv, "reorder_5_bad", 4)
@@ -84,14 +85,20 @@ def main():
     r10_2 = load_errors(main_tsv, "reorder_10_bad", 2)
     r10_4 = load_errors(main_tsv, "reorder_10_bad", 4)
     r10_8 = load_errors(main_tsv, "reorder_10_bad", 8)
+    r10_2_pool = r10_2 + load_errors(r10_supp_tsv, "reorder_10_bad", 2)
+    r10_4_pool = r10_4 + load_errors(r10_supp_tsv, "reorder_10_bad", 4)
+    r10_8_pool = r10_8 + load_errors(r10_supp_tsv, "reorder_10_bad", 8)
 
     tests = [
         ("reorder_5_bad: 2 cores vs 8 cores (pooled, n=8 vs 8)", r5_2_pool, r5_8_pool),
         ("reorder_5_bad: 2 cores vs 8 cores (main only, n=5 vs 5)", r5_2_main, r5_8_main),
         ("reorder_5_bad: 2 cores (pooled) vs 4 cores (n=8 vs 5)", r5_2_pool, r5_4_main),
-        ("reorder_10_bad: 2 cores vs 8 cores (n=3 vs 3)", r10_2, r10_8),
-        ("reorder_10_bad: 2 cores vs 4 cores (n=3 vs 3)", r10_2, r10_4),
-        ("reorder_10_bad: 4 cores vs 8 cores (n=3 vs 3)", r10_4, r10_8),
+        ("reorder_10_bad: 2 cores vs 8 cores (pooled, n=5 vs 5)", r10_2_pool, r10_8_pool),
+        ("reorder_10_bad: 2 cores vs 4 cores (pooled, n=5 vs 5)", r10_2_pool, r10_4_pool),
+        ("reorder_10_bad: 4 cores vs 8 cores (pooled, n=5 vs 5)", r10_4_pool, r10_8_pool),
+        ("reorder_10_bad: 2 cores vs 8 cores (main only, n=3 vs 3)", r10_2, r10_8),
+        ("reorder_10_bad: 2 cores vs 4 cores (main only, n=3 vs 3)", r10_2, r10_4),
+        ("reorder_10_bad: 4 cores vs 8 cores (main only, n=3 vs 3)", r10_4, r10_8),
     ]
 
     print("| Comparison | Group A (n) | Group B (n) | U_min | Exact two-sided p | Cliff's delta |")
